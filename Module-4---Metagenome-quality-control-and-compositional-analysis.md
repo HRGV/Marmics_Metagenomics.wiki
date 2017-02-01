@@ -6,9 +6,9 @@ We want to address the simple question - What is in the library?
 
 There are multiple tools available to analyse the composition of a metagenomic read set at the read level, we have selected two that are somewhat complementary in their approach.
 
-**Kaiju** - it classifies the reads on the protein level against various databases. The most comprehensive database implemented for Kaiju are all bacterial, archaeal and small eukaryote sequences in nr. For detailed instructions how to install and run Kaiju, refer to their [[readme|https://github.com/bioinformatics-centre/kaiju/blob/master/README.md]].
+**Kaiju** - it classifies the reads on the protein level against severl available databases. The most comprehensive database implemented for Kaiju are all bacterial, archaeal and small eukaryote sequences in nr. For detailed instructions how to install and run Kaiju, refer to their [[readme|https://github.com/bioinformatics-centre/kaiju/blob/master/README.md]].
 
-_NOTE_ Kaiju only accepts fastq files that are uncompressed, but uncompressed read files are 3x as big and also prone to corruption. This can be solved by decompress the fastq.gz files on the fly using a pipe of a process substitution with the zcat command into the -i und -j option s that are the file handles for the paired end reads `<(zcat     2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz)`. The advantage of this piping is that in the process substitution we can control the number of reads fed to Kaiju by adding an internal pipe via `head -n #reads*4` as head only hands down the defined number of lines.
+_NOTE_ Kaiju only accepts fastq files that are uncompressed, but uncompressed read files are 3x as big as the .gz files and also prone to corruption. This can be solved by decompressing the fastq.gz files on the fly using a pipe (actually a process substitution because is uses brackets) with the zcat command into the -i und -j option s that are the file handles for the paired end reads `<(zcat     2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz)`. The advantage of this piping is that in the process substitution we can control the number of reads fed to Kaiju by adding an internal pipe via `head -n #reads*4` as head only hands down the defined number of lines.
 
 A final command set to run Kaiju on 100k test reads would be
 

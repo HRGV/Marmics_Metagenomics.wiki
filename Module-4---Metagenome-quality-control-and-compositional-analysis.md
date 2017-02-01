@@ -37,7 +37,11 @@ _Please do not run Kaiju with more than 1 million reads as this will not finish 
 **phyloFlash** - it selects the SSU rRNA reads from all domains of life and classifies them against the latest SILVA database. It then takes the reads, reconstructs full length SSU genes from the reads and again classifies those. For detailed instructions how to install and run phyloFlash, refer to their [[readme|https://github.com/HRGV/phyloFlash]].
 
 phyloFlash is called with
-     phyloFlash.pl -lib 2425_A -read1 2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz -read2 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz -CPUs 10 -readlength 150 -skip_emirge
+     phyloFlash.pl -lib 2425_A \
+-read1 2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz \
+-read2 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz \
+-CPUs 10 -readlength 150 -skip_emirge
+
 
 -lib defines the library name, this is used for all output files.
 -read1 and -read2 define the paired end reads, they can be .gzipped

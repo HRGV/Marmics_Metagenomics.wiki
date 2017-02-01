@@ -11,7 +11,7 @@ A softlink is very helpful to avoid having the same data copied all over the fil
      ln -s ../raw_files/*.gz .
 
 ## append additions to your $PATH variable to your commandline configuration
-Your command promp and evnironment is largely defined in a file ~/.bashrc 
+Your command prompt and environment is largely defined in a file ~/.bashrc 
 We have quite a few paths that you want to add to conveniently run software tools. The necessary paths are in file 
 /bioinf/transfer/Marmics_SPMG2017/data/le/bioinf/transfer/Marmics_SPMG2017/data/lecture_3_linux/addtobashrc.txt
 

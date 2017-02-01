@@ -14,7 +14,11 @@ A final command set to run Kaiju on 100k test reads would be
 
     kaiju -f ../../databases/kaiju_nr/kaiju_db_nr_euk.fmi -t ../../databases/kaiju_nr/nodes.dmp -i <(zcat     2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz | head -n 400000) -j <(zcat 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz | head -n 400000) -a greedy -e 5 -o 2425_A.100k.kaiju.out.txt
 
+To analyze the taxonomic classification on a family level, reporting all families that are more than 1% abundant you need to run
+
     kaijuReport -n ../../databases/kaiju_nr/names.dmp -t ../../databases/kaiju_nr/nodes.dmp -i 2425_A.100k.kaiju.out.txt -o 2425_A.100k.kaiju.summary.txt -r family -m 1
+
+Please do not run Kaiju with more than 1 million reads as this will not finish within our practical.
 
 **phyloFlash** - it selects the SSU rRNA reads from all domains of life and classifies them against the latest SILVA database. It then takes the reads, reconstructs full length SSU genes from the reads and again classifies those.
 

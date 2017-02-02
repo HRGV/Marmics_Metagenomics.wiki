@@ -1,4 +1,4 @@
-# Linux commandline concepts
+# The Linux commandline is superpowerful
 ## sync folders across servers
 We want the databases directory available on all servers, so we need to sync them using
 

@@ -38,7 +38,8 @@ to change the permissions on a given folder you can always
 
 ## kill a running program
 
-   STRG+c
+     STRG+c
+
 
 
 

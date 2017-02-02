@@ -24,8 +24,8 @@ to run a bash script you use the scripting host sh
 
 comments can be inserted with the \# character. You can also use the \# to 'comment out' commands you do not want to run e.g. in a test run.
 
-    \# this is a comment
-    \# echo 'Hello world' is not executed
+    # this is a comment
+    # echo 'Hello world' is not executed
 
 ## lets be lazy and define some variables
 Variables are very handy as they save you typing work and also easily add consistency. You can later on also use variables to make scripts more flexible.

@@ -32,6 +32,16 @@ to change the permissions on a given folder you can always
 
      chmod 777 FOLDERNAME -R
 
+## check what is running on the current computer
+
+    top -c
+
+## kill a running program
+
+   STRG+c
+
+
+
 
 
 

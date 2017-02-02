@@ -1,5 +1,21 @@
 #Lets assemble!
 
+__NOTE__ the read files are the files that end in fastq.gz
+
+the read files are in /scratch/group-X/raw_files/
+
+##create a script file
+
+    touch MYSCRIPT.sh
+
+##edit the text file
+
+there are various text editing programs available, the most common one is nano.
+
+    nano MYSCRIPT.sh
+
+
+
 ## lets be lazy and define some variables
 
     lib=1385_A

@@ -15,6 +15,14 @@ there are various text editing programs available, the most common one is nano.
     nano MYSCRIPT.sh
 
 
+##run the script
+
+    sh MYSCRIPT.sh
+
+##comments
+
+comments can be inserted with \# character
+
 
 ## lets be lazy and define some variables
 

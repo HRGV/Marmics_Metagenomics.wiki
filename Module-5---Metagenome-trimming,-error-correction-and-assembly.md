@@ -36,7 +36,7 @@ Useful examples for your script could be
     readlimit=10000
 
 ## trim the reads
-You trim adapters from the left then from the right, in two separate runs.
+You trim adapters from the left then from the right, in two separate runs, using bbduk <http://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbduk-guide/>.
 
 To be able to trim we need a reference file for the adapters - the adapters.fa file. You can find the file in your Marmics lecture folder. For convenience, you can create a softlink in you local folder that points to that file.
 
@@ -59,7 +59,12 @@ In the second adapter trimming run we can also get the quality trimming done, he
 
     bbduk.sh ref=/opt/extern/bremen/symbiosis/tools_HGV/adapters.fa interleaved=t ktrim=r trimq=2 qtrim=rl minlength=50 mink=11 hdist=1 in=${lib}_all_fr_ktriml.fq.gz out=${lib}_all_fr_ktrimlr_q2.fq.gz overwrite=t
 
-minlenght=50  set the minimal length of reads to keep to 50bp
+ktrim=r sets the adapter trimming to the right end
+trimq=2 sets a minimal quality of 2 for the quality based trimming
+qtrim=rl sets the quality trimming to be performed from both sides of the read
+minlength=50  set the minimal length of reads to keep to 50bp  
+hdist=1 sets the hamming distance to 1
+
 
 
 ## assemble the reads

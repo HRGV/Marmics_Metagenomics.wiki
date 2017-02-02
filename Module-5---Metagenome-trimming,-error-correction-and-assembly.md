@@ -11,7 +11,7 @@ the aim of this exercise is to have script that contains your read cleanup and a
 
 ##edit the script - it is a text file!
 
-there are various text editing programs available, the most common one is nano.
+there are various text editing programs available, the most common one is nano. You can open a second console to edit in nano while testing the different versions of your script in the other console.
 
     nano MYSCRIPT.sh
 

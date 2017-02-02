@@ -14,12 +14,12 @@ A final command set to run Kaiju on 100k test reads would be
 
     kaiju -f ../../databases/kaiju_nr/kaiju_db_nr_euk.fmi -t ../../databases/kaiju_nr/nodes.dmp -i <(zcat     2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz | head -n 400000) -j <(zcat 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz | head -n 400000) -a greedy -e 5 -o 2425_A.100k.kaiju.out.txt
 
--f sets the database file
--t sets the taxonomy tree database
--i and -j take the read1 and read2 files, we pipe into them
--a sets the run mode, greedy is the more specific one
--e sets the mismatches that are allowed, 5 is a good recommendation.
--o sets the output file
+-f sets the database file  
+-t sets the taxonomy tree database  
+-i and -j take the read1 and read2 files, we pipe into them  
+-a sets the run mode, greedy is the more specific one  
+-e sets the mismatches that are allowed, 5 is a good recommendation.  
+-o sets the output file  
 
 To analyze the taxonomic classification on a genus level, reporting all genera that are more than 0.1% abundant you need to run
 

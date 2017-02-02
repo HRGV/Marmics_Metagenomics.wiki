@@ -1,33 +1,40 @@
 #Lets assemble!
 
-__NOTE__ the read files are the files that end in fastq.gz
+__NOTE__ remember - the read files are the big files that start with your libraries name and end in fastq.gz
 
-the read files are in /scratch/group-X/raw_files/
+the read files are on bigmem-X in /scratch/group-X/raw_files/
 
 ##create a script file
+the aim of this exercise is to have script that contains your read cleanup and assembly pipepline. To start, we need to create a script file, e.g. with
 
     touch MYSCRIPT.sh
 
-##edit the text file
+##edit the script - it is a text file!
 
 there are various text editing programs available, the most common one is nano.
 
     nano MYSCRIPT.sh
 
-
 ##run the script
+to run a bash script you use the scripting host sh
 
     sh MYSCRIPT.sh
 
 ##comments
 
-comments can be inserted with \# character
+comments can be inserted with the \# character. You can also use the \# to 'comment out' commands you do not want to run e.g. in a test run.
 
+    \# this is a comment
+    \# echo 'Hello world' is not executed
 
 ## lets be lazy and define some variables
+Variables are very handy as they save you typing work and also easily add consistency. You can later on also use variables to make scripts more flexible.
+
+Useful examples for your script could be
 
     lib=1385_A
     readlimit=10000
+
 ## trim the reads
 You trim adapters from the left then from the right, in two separate runs.
 
@@ -37,11 +44,23 @@ To be able to trim we need a reference file for the adapters - the adapters.fa f
 
 **We only use a subset of the reads for the test runs. we do this by using the reads switch with the $readlimit**
 
-    bbduk.sh ref=adapters.fa interleaved=t ktrim=l minlength=36 mink=11 hdist=1 in=./${lib}_all_R1.fq.gz in2=./${lib}_all_R2.fq.gz out=${lib}_all_fr_ktriml.fq.gz overwrite=t reads=$readlimit
+    bbduk.sh ref=adapters.fa interleaved=t ktrim=l mink=11 hdist=1 in=./${lib}_all_R1.fq.gz in2=./${lib}_all_R2.fq.gz out=${lib}_all_fr_ktriml.fq.gz overwrite=t reads=$readlimit
 
-In the second adapter trimming run we can also get the quality trimming done, here to a minimal quality of 2 and we set a minimal length of 50
+ref= defines the adapter reference file  
+interleaved=t tells bbXXX tools that the read files are processed as paired end files that are in interleaved format.  
+ktrim=l sets the trimming to the left side of the read  
+mink=11 sets the minimal size of kmers to search with at the edge of reads  
+in= and in2= define the read files for read1 and read2  
+out= sets the output file for the trimmed reads, we use one output, this will be in interleaved format  
+overwrite=t allows bbXXX tools to overwrite files when already present _USE WITH CAUTION_
+reads= sets the number of reads to be processed. This is for read pairs, so setting it to 10000 will make it process 10000 reads from read1 and from read2.  
+
+In the second adapter trimming run we can also get the quality trimming done, here to a minimal phred quality of 2 and we also set a minimal length of 50
 
     bbduk.sh ref=/opt/extern/bremen/symbiosis/tools_HGV/adapters.fa interleaved=t ktrim=r trimq=2 qtrim=rl minlength=50 mink=11 hdist=1 in=${lib}_all_fr_ktriml.fq.gz out=${lib}_all_fr_ktrimlr_q2.fq.gz overwrite=t
+
+minlenght=50  set the minimal length of reads to keep to 50bp
+
 
 ## assemble the reads
 

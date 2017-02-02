@@ -36,7 +36,8 @@ To analyze the taxonomic classification on a genus level, reporting all genera t
 _Please do not run Kaiju with more than 1 million reads as this will not finish within our practical._
 
 ##phyloFlash
-**phyloFlash** - is the perfect complementation to Kaiju as it looks at the rRNA level by sorting the SSU rRNA reads from all domains of life and classifying them against the latest SILVA database. It then takes the SSU reads it has sorted and reconstructs full length SSU genes from the reads and again classifies those full length SSUs. For detailed instructions how to install and run phyloFlash, refer to their [[readme|https://github.com/HRGV/phyloFlash]].
+**phyloFlash** - is the perfect complementation to Kaiju as it looks at the samples on the rRNA level. It sorts the SSU rRNA reads for all domains of life and classifies them against a specially curated SILVA database by mapping them with bbmap. It then takes the SSU reads it has sorted and reconstructs or assembles full length SSU genes from the reads. The assembled SSUs are then classified against the SILVA database.  
+For detailed instructions how to install and run phyloFlash, refer to their [[readme|https://github.com/HRGV/phyloFlash]].
 
 phyloFlash is called with
 

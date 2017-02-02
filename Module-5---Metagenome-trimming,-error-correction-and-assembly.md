@@ -29,7 +29,13 @@ comments can be inserted with \# character
     lib=1385_A
     readlimit=10000
 ## trim the reads
-You trim adapters from the left then from the right, in two separate runs. **We only use a subset of the reads for the test runs.**
+You trim adapters from the left then from the right, in two separate runs.
+
+To be able to trim we need a reference file for the adapters - the adapters.fa file. You can find the file in your Marmics lecture folder. For convenience, you can create a softlink in you local folder that points to that file.
+
+    ln -s /bioninf/transfer/Marmics_SPMG2017/lecture_5_assembly/adapters.fa . 
+
+**We only use a subset of the reads for the test runs.**
 
     bbduk.sh ref=adapters.fa interleaved=t ktrim=l minlength=36 mink=11 hdist=1 in=./${lib}_all_R1.fq.gz in2=./${lib}_all_R2.fq.gz out=${lib}_all_fr_ktriml.fq.gz overwrite=t reads=$readlimit
 

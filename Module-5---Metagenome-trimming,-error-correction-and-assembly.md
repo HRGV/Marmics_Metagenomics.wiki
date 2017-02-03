@@ -35,6 +35,17 @@ Useful examples for your script could be
     lib=1385_A
     readlimit=10000
 
+If you then want to access your variable you call them with a $ sign in front.
+
+    $lib 
+    bbmap reads=$readlimit
+
+If you want to append something to your variable then put the variable in curly brackets ${VARIABLE} to make sure linux knows which variable you are talking about. 
+
+    ${lib}_trimmed_reads.fastq.gz
+
+This is called variable expansion and much more powerful - read on e.g. at <https://en.wikibooks.org/wiki/Bourne_Shell_Scripting/Variable_Expansion>
+
 ## trim the reads
 You trim adapters from the left then from the right, in two separate runs, using bbduk <http://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbduk-guide/>.
 

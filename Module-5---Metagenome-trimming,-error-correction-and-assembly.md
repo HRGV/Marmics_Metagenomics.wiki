@@ -51,7 +51,7 @@ You trim adapters from the left then from the right, in two separate runs, using
 
 To be able to trim we need a reference file for the adapters - the adapters.fa file. You can find the file in your Marmics lecture folder. For convenience, you can create a softlink in you local folder that points to that file.
 
-    ln -s /bioninf/transfer/Marmics_SPMG2017/lecture_5_assembly/adapters.fa . 
+    ln -s /bioninf/transfer/Marmics_SPMG2017/data/lecture_5_assembly/adapters.fa . 
 
 **We only use a subset of the reads for the test runs. we do this by using the reads switch with the $readlimit**
 

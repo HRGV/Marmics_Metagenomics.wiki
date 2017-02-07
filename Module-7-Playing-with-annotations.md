@@ -33,14 +33,14 @@ you can get the headers of a fasta file with
 To find out what the copy numbers of your rRNA operons are have many options. One way to get to this is to establish a baseline for the coverage of the larger parts of the genomes by using the information encoded in the headers. We can then compare those coverages to the coverages of the contigs with the rRNA operons
 
 So lets try this - we take the headers (cat YOURFILE.fasta | grep '>'), sort them by length (sort -t '_' -k4 -rh), take the longest 100 contigs (head -n 100), get the reported coverage (cut -d '_' -f6), cut the coverage to the number before the comma (sort can be a little stupid at times... cut -d '.' -f1) and sort those numbers to see the coverages of the longest 100 contigs (sort -n). 
-If the coverages are in the same ballpark range, we could argue that we have a copy number of 1
+If the coverages of the larger parts of the genome are in the same ballpark range as for the contig with the rRNAs, we could argue that we have a copy number of 1
 
       for n in *.fasta; do echo $n; cat $n | grep '>' | sort -t '_' -k4 -rh | head -n 100 | cut -d '_' -f6 | cut -d '.' -f1 | sort -n; done
 
 ## _ALTERNATIVE_ plot the bins using brandons gblite
-we can use bbmap with the reads of the file to get the coverage, GC etc. check out the screte bbmap helper page for instructions!
+we can use bbmap with the reads of the library to get the coverage, GC etc. with the covstats option. Check out the screte bbmap helper page for instructions!
 
-We could then look where the contig falls compared to the cloud of other contigs.
+We could then upload the covstats data into gblite and look where the contig falls compared to the cloud of other contigs.
 
 #play with tRNAs
 ##Aragorn

@@ -1,10 +1,23 @@
+# Questions we can address with simple command line analyses:
+* What is the copy-number of the rRNA operon in your genome bin?
+* How many tRNAs are there?
+* Are there tRNAs missing for certain amino acids?
+* How many protein coding sequences are in your genome bin?
+* What is the function of the gene with the highest GC content?
+
 # Play with rRNAs
 ## run barrnap
 lets run barrnap to find the rRNAs in the genome bins
 
      barrnap YOURFASTA.fasta 
 
-## run a loop on all files
+barrnap outputs a table of the genes predicted as a gff file. This output can be diverted into a file using >
+
+     barrnap YOURFASTA.fasta > YOURFASTA.gff
+
+If you want to further process your 16S predictions, the bedtools can be helpful, see below for some help.
+
+## _OPTIONAL_ run a loop on all files
 If we use a for loop we can automatically do this for all the fasta files in the directory
 
      for n in *.fasta; do barrnap $n; done
@@ -17,9 +30,9 @@ you can get the headers of a fasta file with
 
      grep '>' YOURFASTA.fasta
 
-To find out what the copy numbers of your rRNA operons are you can now as one way find out what the coverage of the larger parts of the genomes are using the information encoded in the headers and compare those coverages to the coverages of the contigs with the rRNA operons
+To find out what the copy numbers of your rRNA operons are have many options. One way to get to this is to establish a baseline for the coverage of the larger parts of the genomes by using the information encoded in the headers. We can then compare those coverages to the coverages of the contigs with the rRNA operons
 
-we could take the headers, sort them by length, take the longest 100 contigs, get the reported coverage, cut the coverage to the number before the comma and sort those numbers to see the coverages of the longest 100 contigs. 
+So lets try this - we take the headers (cat YOURFILE.fasta | grep '>'), sort them by length (sort -t '_' -k4 -rh), take the longest 100 contigs (head -n 100), get the reported coverage (cut -d '_' -f6), cut the coverage to the number before the comma (sort can be a little stupid at times... cut -d '.' -f1) and sort those numbers to see the coverages of the longest 100 contigs (sort -n). 
 If the coverages are in the same ballpark range, we could argue that we have a copy number of 1
 
       for n in *.fasta; do echo $n; cat $n | grep '>' | sort -t '_' -k4 -rh | head -n 100 | cut -d '_' -f6 | cut -d '.' -f1 | sort -n; done
@@ -35,29 +48,29 @@ _Aragorn_ is Arathorn's sun, but also a neat program to search for tRNAs
 
      aragorn YOURFASTA.fasta 
 
-If you want to know how many tRNAs are in a given fasta file, you could use line counting on all reported tRNA sequence headers
+If you want to know how many tRNAs are in a given fasta file, you could use line counting (wc -l) on all reported tRNA sequence headers (remember - grepping for the > gives you headers)
 
      aragorn -t -fon YOURFASTA.fasta | grep '>' | wc -l
 
-Now because we are lazy we want the work done by the machine!
+Now because we are lazy we want the work done by the machine, for all libraries!
 
      for n in *.fasta; do echo $n; aragorn -t -fon $n | grep '>' | wc -l; done
+
+*Did you compare the reported number to the number given at the end of a normal _aragorn_ run?*
 
 ##do we have all tRNAs?
 The headers of the fasta files also contain the amino acid the tRNA serves for, we could use this list and some sorting and counting to get the numbers of amino acids that are encoded for.
 
 We 
-could solve this with a little loop where 
-* we report the file we are working on and then
-
-* take the headers  
-* get the part that codes for the amino acid  
+could solve this with a little pipe where 
+* take the headers (you know this part)
+* get the part that codes for the amino acid (that is the second column in the header)
 * cut away the tRNA-  
-* and the codon  
-* then sort them into a uniqe list   
+* and the codon  (nnn)
+* then sort them into a uniqe list  
 * and finally we count the lines from this list
 
-all of this can be done with _grep_, _cut_, _sort_ and _wc_
+as you see - all of this can be done with _grep_, _cut_, _sort_ and _wc_
 
      for n in *.fasta; do echo $n; aragorn -t -fon $n | grep '>' | cut -d' ' -f2 | cut -d'-' -f2 | cut -d '(' -f1 |sort -u |wc -l; done
 
@@ -67,28 +80,36 @@ _prodigal_ predicts coding sequences of a multifasta file and can e.g. write a g
 
     prodigal -i YOURFASTA.fasta -f gff -o YOURFASTA.gff
 
-A powerful toolset to work with genomic annotations are the bedtools suite. They can read annotation files and the corresponding .fasta files and process them in various ways - <http://bedtools.readthedocs.io/en/latest/>
+Explore the options you have with prodigal - how can you e.g. get the predicted peptides?
 
-'bedtools nuc' profiles the nucleotides sequences annotated and e.g. calculates their length or GC content.
+##bedtools
+A powerful toolset to work with genomic annotations in gff format are the bedtools suite. They can read annotation files and the corresponding .fasta files and process them in various ways - <http://bedtools.readthedocs.io/en/latest/>
 
-##What are the longest proteins?
+'bedtools nuc' profiles the nucleotides sequences that were annotated and e.g. calculates their length or GC content.
+'bedtools getfasta' can give you the fasta for e.g. the annotations in a .gff file
 
-To search for the longest proteins encoded and then extract those gene products one could e.g.
+##What are the proteins that are encoded with the highest GC?
 
-find the longest genes for all the bins
+To search for the proteins encoded with the highest GC and then extract those gene products one could e.g.
 
-     for n in *.fasta; do echo $n;bedtools nuc -fi $n -bed $n.gff | sort -k18 -n -r | head -n 1 >  ${n}_longest.gff; done
+use 'bedtools nuc' to calculate the GC for each gene (reported in column 11), sort them, get the ten with the highest GC score and output those annotations to a list of annotations (a new gff file)
 
-then get the IDs of those genes
+     for n in *.fasta; do echo $n;bedtools nuc -fi $n -bed $n.gff | sort -k11 -n -r | head -n 10 >  ${n}_longest.gff; done
+
+A slight problem is that if we want to find the genes in a list of peptides that are output by prodigal (using the -a option) the gene has a different header name than in the gff annoation - NODE_X versus ID=NODEcount_X, but the ID=Nodecount_X is also written to the headers, so we can search and select the peptide fasta sequences that way. Lets first get the IDs of those genes with a little cutting
 
      for n in *longest*; do cat $n | cut -f9 | cut -d';' -f1 > ${n}.ID; done
 
-get the fasta header for the peptide sequences of those genes
+then we can use this list of IDs to get a list of the fasta headers for the peptide sequences of those genes
 
      for n in *.ID; do grep -f $n ${n%_longest.gff.ID}.faa | cut -d ' ' -f1 | sed 's/>//' > $n.list; done
 
-use the fasta headers to extract those genes
+we can then use the fasta headers to extract those genes with the simple faSomeRecords program
+
+     faSomeRecords MULTIFASTA.fa list.txt MULTIFASTA_of_list.fa
+
+to do this for all genomes, we can do
 
      for n in *.ID; do faSomeRecords ${n%_longest.gff.ID}.faa $n.list ${n%_longest.gff.ID}.longest_gene.faa; done
 
-To get an idea what those massive genes are doing you could search for related sequences in databases e.g using BLAST - https://blast.ncbi.nlm.nih.gov/
+To get an idea what those curious genes are doing you could now search for related sequences in databases e.g using BLAST - https://blast.ncbi.nlm.nih.gov/. Use the protein BLAST module and upload the file with the 10 high GC genes and BLAST them against SWISSPROT or nr.

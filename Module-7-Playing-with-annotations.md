@@ -71,7 +71,9 @@ A powerful toolset to work with genomic annotations are the bedtools suite. They
 
 'bedtools nuc' profiles the nucleotides sequences annotated and e.g. calculates their length or GC content.
 
-To search for the longest gene and then extract this gene one could e.g. do
+##What are the longest proteins?
+
+To search for the longest proteins encoded and then extract those gene products one could e.g.
 
 find the longest genes for all the bins
 
@@ -81,7 +83,7 @@ then get the IDs of those genes
 
      for n in *longest*; do cat $n | cut -f9 | cut -d';' -f1 > ${n}.ID; done
 
-get the fasta header for those genes
+get the fasta header for the peptide sequences of those genes
 
      for n in *.ID; do grep -f $n ${n%_longest.gff.ID}.faa | cut -d ' ' -f1 | sed 's/>//' > $n.list; done
 

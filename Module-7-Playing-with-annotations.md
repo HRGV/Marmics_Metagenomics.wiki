@@ -88,15 +88,19 @@ A powerful toolset to work with genomic annotations in gff format are the bedtoo
 'bedtools nuc' profiles the nucleotides sequences that were annotated and e.g. calculates their length or GC content.
 'bedtools getfasta' can give you the fasta for e.g. the annotations in a .gff file
 
+##How many protein coding sequences are in your genome bin?
+
+you need to count fasta sequences in a multifasta...  da, that's easy!
+
 ##What are the proteins that are encoded with the highest GC?
 
 To search for the proteins encoded with the highest GC and then extract those gene products one could e.g.
 
-use 'bedtools nuc' to calculate the GC for each gene (reported in column 11), sort them, get the ten with the highest GC score and output those annotations to a list of annotations (a new gff file)
+use 'bedtools nuc' to calculate the GC for each gene (reported in column 11), sort them, get the ten with the highest GC score and output those annotations to a list of annotations (a new gff file). That will be our first step, 
 
      for n in *.fasta; do echo $n;bedtools nuc -fi $n -bed $n.gff | sort -k11 -n -r | head -n 10 >  ${n}_longest.gff; done
 
-A slight problem is that if we want to find the genes in a list of peptides that are output by prodigal (using the -a option) the gene has a different header name than in the gff annoation - NODE_X versus ID=NODEcount_X, but the ID=Nodecount_X is also written to the headers, so we can search and select the peptide fasta sequences that way. Lets first get the IDs of those genes with a little cutting
+Now to look a a function we would need the peptides - we got those from prodigal (using the -a option). A slight problem is that if we want to find certain genes in a list of peptides that are output by prodigal the peptide has a a header name that is derived from the gff annoation - NODE_X from ID=NODEcount_X, (X being the gene number on that contig or NODE). No worries - the ID=Nodecount_X is also written to the headers, so we can search and select the peptide fasta sequences that way. Lets first get the IDs of those genes we are interested in with a little cutting
 
      for n in *longest*; do cat $n | cut -f9 | cut -d';' -f1 > ${n}.ID; done
 
@@ -104,7 +108,7 @@ then we can use this list of IDs to get a list of the fasta headers for the pept
 
      for n in *.ID; do grep -f $n ${n%_longest.gff.ID}.faa | cut -d ' ' -f1 | sed 's/>//' > $n.list; done
 
-we can then use the fasta headers to extract those genes with the simple faSomeRecords program
+we can then use the fasta headers to extract those genes with the simple faSomeRecords program that takes a list of fasta headers, but the headers must not contain the > sign - we removed this already, that is the sed 's/>//' command above. The call is simple:
 
      faSomeRecords MULTIFASTA.fa list.txt MULTIFASTA_of_list.fa
 

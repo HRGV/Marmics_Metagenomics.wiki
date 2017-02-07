@@ -25,7 +25,35 @@ If the coverages are in the same ballpark range, we could argue that we have a c
       for n in *.fasta; do echo $n; cat $n | grep '>' | sort -t '_' -k4 -rh | head -n 100 | cut -d '_' -f6 | cut -d '.' -f1 | sort -n; done
 
 #plot the bins using brandons gblite
-we can use bbmap with the reads of the file to get the coverage, GC etc.
+we can use bbmap with the reads of the file to get the coverage, GC etc. check out the screte bbmap helper page for instructions!
 
+We could then look where the contig falls compared to the cloud of other contigs.
 
-We could then look where the 
+#find tRNAs
+##Aragorn
+is Arathorn's sun, but also a neat program to search for tRNAs
+
+     aragorn YOURFASTA.fasta 
+
+If you want to know how many tRNAs are in a given fasta file, you could use line counting on all reported tRNA sequence headers
+
+     aragorn -t -fon YOURFASTA.fasta | grep '>' | wc -l
+
+Now because we are lazy we want the work done by the machine!
+
+     for n in *.fasta; do echo $n; aragorn -t -fon $n | grep '>' | wc -l; done
+
+##do we have all tRNAs?
+The headers of the fasta files also contain the amino acid the tRNA serves for, we could use this list and some sorting and counting to get the numbers of amino acids that are encoded for.
+
+We 
+do a little loop where we report the file we are working on and then 
+* take the headers  
+* get the part that codes for the amino acid  
+* cut away the tRNA-  
+* and the codon  
+* then sort them into a uniqe list   
+* and finally we count the lines from this list
+
+      for n in *.fasta; do echo $n; aragorn -t -fon $n | grep '>' | cut -d' ' -f2 | cut -d'-' -f2 | cut -d '(' -f1 |sort -u |wc -l; done
+

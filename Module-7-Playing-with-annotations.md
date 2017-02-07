@@ -1,4 +1,4 @@
-# Find rRNAs
+# Play with rRNAs
 ## run barrnap
 lets run barrnap to find the rRNAs in the genome bins
 
@@ -9,7 +9,7 @@ If we use a for loop we can automatically do this for all the fasta files in the
 
      for n in *.fasta; do barrnap $n; done
 
-#inspect headers to look at the coverages
+##inspect headers to look at the coverages of all contigs
 SPAdes encodes both length and Coverage in the header of a scaffold
 e.g. >NODE_60803+_length_9320_cov_122.682
 
@@ -24,14 +24,14 @@ If the coverages are in the same ballpark range, we could argue that we have a c
 
       for n in *.fasta; do echo $n; cat $n | grep '>' | sort -t '_' -k4 -rh | head -n 100 | cut -d '_' -f6 | cut -d '.' -f1 | sort -n; done
 
-#plot the bins using brandons gblite
+## _ALTERNATIVE_ plot the bins using brandons gblite
 we can use bbmap with the reads of the file to get the coverage, GC etc. check out the screte bbmap helper page for instructions!
 
 We could then look where the contig falls compared to the cloud of other contigs.
 
-#find tRNAs
+#play with tRNAs
 ##Aragorn
-is Arathorn's sun, but also a neat program to search for tRNAs
+_Aragorn_ is Arathorn's sun, but also a neat program to search for tRNAs
 
      aragorn YOURFASTA.fasta 
 
@@ -47,7 +47,9 @@ Now because we are lazy we want the work done by the machine!
 The headers of the fasta files also contain the amino acid the tRNA serves for, we could use this list and some sorting and counting to get the numbers of amino acids that are encoded for.
 
 We 
-do a little loop where we report the file we are working on and then 
+could solve this with a little loop where 
+* we report the file we are working on and then
+
 * take the headers  
 * get the part that codes for the amino acid  
 * cut away the tRNA-  
@@ -55,5 +57,10 @@ do a little loop where we report the file we are working on and then
 * then sort them into a uniqe list   
 * and finally we count the lines from this list
 
-      for n in *.fasta; do echo $n; aragorn -t -fon $n | grep '>' | cut -d' ' -f2 | cut -d'-' -f2 | cut -d '(' -f1 |sort -u |wc -l; done
+all of this can be done with _grep_, _cut_, _sort and _wc_
 
+     for n in *.fasta; do echo $n; aragorn -t -fon $n | grep '>' | cut -d' ' -f2 | cut -d'-' -f2 | cut -d '(' -f1 |sort -u |wc -l; done
+
+#CDS prediction
+##prodigal
+_prodigal_ predicts coding sequences 

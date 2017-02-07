@@ -57,10 +57,36 @@ could solve this with a little loop where
 * then sort them into a uniqe list   
 * and finally we count the lines from this list
 
-all of this can be done with _grep_, _cut_, _sort and _wc_
+all of this can be done with _grep_, _cut_, _sort_ and _wc_
 
      for n in *.fasta; do echo $n; aragorn -t -fon $n | grep '>' | cut -d' ' -f2 | cut -d'-' -f2 | cut -d '(' -f1 |sort -u |wc -l; done
 
 #CDS prediction
 ##prodigal
-_prodigal_ predicts coding sequences 
+_prodigal_ predicts coding sequences of a multifasta file and can e.g. write a genbank or gff file for these annotations. 
+
+    prodigal -i YOURFASTA.fasta -f gff -o YOURFASTA.gff
+
+A powerful toolset to work with genomic annotations are the bedtools suite. They can read annotation files and the corresponding .fasta files and process them in various ways - <http://bedtools.readthedocs.io/en/latest/>
+
+'bedtools nuc' profiles the nucleotides sequences annotated and e.g. calculates their length or GC content.
+
+To search for the longest gene and then extract this gene one could e.g. do
+
+find the longest genes for all the bins
+
+     for n in *.fasta; do echo $n;bedtools nuc -fi $n -bed $n.gff | sort -k18 -n -r | head -n 1 >  ${n}_longest.gff; done
+
+then get the IDs of those genes
+
+     for n in *longest*; do cat $n | cut -f9 | cut -d';' -f1 > ${n}.ID; done
+
+get the fasta header for those genes
+
+     for n in *.ID; do grep -f $n ${n%_longest.gff.ID}.faa | cut -d ' ' -f1 | sed 's/>//' > $n.list; done
+
+use the fasta headers to extract those genes
+
+     for n in *.ID; do faSomeRecords ${n%_longest.gff.ID}.faa $n.list ${n%_longest.gff.ID}.longest_gene.faa; done
+
+To get an idea what those massive genes are doing you could search for related sequences in databases e.g using BLAST - https://blast.ncbi.nlm.nih.gov/

@@ -1,0 +1,46 @@
+#Configure Geneious
+## Setup BLAST db for 16S rRNA genes of type strains
+1) Click Tools > Add/Remove Databases > Setup BLAST services
+2) Click Edit Databases
+3) Create new database with the +Add button
+
+Database name: rRNA_typestrains/prokaryotic_16S_ribosomal_RNA
+Display name: 16S_Type_strains
+Description: 16S_Type_strains
+tick type - nucleotide
+
+
+## Install plugins for alignments and trees
+>Tools >Preferences -- Tab Plugins&Features
+mafft
+fasttree
+optionally you can get other phylogenetic tools such as PHYML, RAXML, MrBayes
+
+
+#Sanger sequence analysis
+
+## import .AB1 files from sanger sequencing
+
+## assemble forward and reverse reads to generate assemled consensus
+
+## get reference sequences
+import from file
+download from NCBI e.g. using the Nucleotide db and keyword searches
+get hits from BLAST search - for type strains, use type strains database, for environmental seqs you can use nr
+
+include an outgroup in your analysis if you want to be able to root the tree! An outgroup should ideally be not too far away, but also distinct enough. One way to find such a set of sequences is to get representatives from the taxonomic level ABOVE your analysis - e.g. If you are working with Thiosymbion - they are a genus level clade in the Chromatiaceae family, get sequences from other genera in the family Chromatiaceae such as Marichromatium, Thiocapsa ...
+
+##align sequences
+select sequences for analysis - references and your target sequences
+use mafft to align sequences
+> Align/Assemble > Multiple Align > MAFFT Alignment
+* check 'automatically determine sequences direction' to make sure that orientation is OK
+
+##calculate tree
+fasttree gives quick tree for overview
+>Tree > FastTree
+choose GTR and Gamma20 optimization
+
+##inspect tree
+root tree with your outgroup
+choose your tip labes - right hand panel 'show tip labels' - you can select more than one with keeping Ctrl pressed while clicking, interesting parameters could be 'isolation source', 'host', or taxonomy

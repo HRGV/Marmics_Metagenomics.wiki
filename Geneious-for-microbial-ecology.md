@@ -9,13 +9,15 @@ Display name: 16S_Type_strains
 Description: 16S_Type_strains
 tick type - nucleotide
 
-
 ## Install plugins for alignments and trees
 >Tools >Preferences -- Tab Plugins&Features
 mafft
 fasttree
 optionally you can get other phylogenetic tools such as PHYML, RAXML, MrBayes
 
+#Geneious GUI tips
+## copy sequences
+if you drag and drop between folders, sequences are usually moved. If you want to copy sequences you can hold the Ctrl (German keyboards Strg) key wile drag and dropping.
 
 #Sanger sequence analysis
 

@@ -15,7 +15,7 @@ Your command prompt and environment is largely defined in a file ~/.bashrc
 We have quite a few paths that you want to add to conveniently run software tools. The necessary paths are in file 
 /bioinf/transfer/Marmics_SPMG2018/data/lecture_3_linux/addtobashrc.txt
 
-     cat /bioinf/transfer/Marmics_SPMG2018/data/lecture_3_linux/addtobashrc.txt >> ~/.bashrc
+     cat /bioinf/transfer/Marmics_SPMG2018/lecture_3_linux/addtobashrc.txt >> ~/.bashrc
 
 adds this information to your .bashrc
 

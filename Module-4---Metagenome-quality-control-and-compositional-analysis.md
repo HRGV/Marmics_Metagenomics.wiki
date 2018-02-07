@@ -13,6 +13,8 @@ _NOTE_ Kaiju only accepts fastq files that are uncompressed, but uncompressed re
 
 A final command set to run Kaiju on 100k test reads would be
 
+THE DATABASE IS BEING UPDATED - WAIT TILL THIS COMMENT DISAPPEARED BEFORE YOU TRY KAIJU
+
     kaiju -f /scratch/ransorge/kaijuDB/kaiju_nr/kaiju_db_nr_euk.fmi -t /scratch/ransorge/kaijuDB/kaiju_nr/nodes.dmp -i <(zcat     2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz | head -n 400000) -j <(zcat 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz | head -n 400000) -a greedy -e 5 -o 2425_A.100k.kaiju.out.txt
 
 -f sets the database file  

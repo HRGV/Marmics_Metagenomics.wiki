@@ -2,7 +2,7 @@
 
 __NOTE__ remember - the read files are the big files that start with your libraries name and end in fastq.gz
 
-the read files are on bigmem-X in /scratch/group-X/raw_files/
+the read files are in /bioninf/transfer/Marmics_SPMG2018/metagenomic_reads
 
 ##create a script file
 the aim of this exercise is to have script that contains your read cleanup and assembly pipepline. To start, we need to create a script file, e.g. with

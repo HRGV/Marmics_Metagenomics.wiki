@@ -11,9 +11,10 @@ There are multiple tools available to analyze the composition of a metagenomic r
 
 _NOTE_ Kaiju only accepts fastq files that are uncompressed, but uncompressed read files are 3x as big as the .gz files and also prone to corruption. This can be solved by decompressing the fastq.gz files on the fly using a pipe (actually a process substitution because is uses brackets) with the zcat command into the -i und -j option s that are the file handles for the paired end reads `<(zcat 2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz)`. The advantage of this piping is that in the process substitution we can control the number of reads fed to Kaiju by adding an internal pipe via `head -n #reads*4` as head only hands down the defined number of lines and each read in our libraries comes on 4 lines.
 
+Log into **bigmem-2** (database is installed only there)
+
 A final command set to run Kaiju on 100k test reads would be
 
-THE DATABASE IS BEING UPDATED - WAIT TILL THIS COMMENT DISAPPEARED BEFORE YOU TRY KAIJU
 
     kaiju -f /scratch/ransorge/kaijuDB/kaiju_nr/kaiju_db_nr_euk.fmi -t /scratch/ransorge/kaijuDB/kaiju_nr/nodes.dmp -i <(zcat     2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz | head -n 400000) -j <(zcat 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz | head -n 400000) -a greedy -e 5 -o 2425_A.100k.kaiju.out.txt
 

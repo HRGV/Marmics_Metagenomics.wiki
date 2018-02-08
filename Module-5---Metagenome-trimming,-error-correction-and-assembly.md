@@ -15,6 +15,10 @@ there are various text editing programs available, the most common one is nano. 
 
     nano MYSCRIPT.sh
 
+## first make your script executable
+
+    #!/bin/bash
+
 ##run the script
 to run a bash script you use the scripting host sh
 

@@ -90,14 +90,14 @@ High-throughput sequencing data comes with a high number of read errors. However
     bbnorm.sh ecc=t cec=t in=${lib}_ktrimlr_q2.fq.gz out=${lib}_ktrimlr_q2_ecc.fq.gz threads=$threads
 
 ecc= enables read error correction
-
+cec= presets for correcting parameters 
 
 
 ## metagenomic assembly 
 
 Now that the reads are trimmed, filtered and read error corrected, you can start assembling your metagenomes. To save time and memory we will use the MEGAHIT assembler but feel free to also try a SPAdes assembly (documented at the end of this page; in this case you can skip the read error correction with bbnorm).
 
-    megahit --12 ${lib}_ktrimlr_q2_ecc.fq.gz  --presets meta --num-cpu-threads 24 -o ${lib}_megahit_meta --out-prefix $lib_YOURNAME --min-contig-length 500 --k-max $kmer  
+    megahit --12 ${lib}_ktrimlr_q2_ecc.fq.gz  --presets meta --num-cpu-threads 24 -o ${lib}_megahit_meta --out-prefix $lib_YOURNAME --min-contig-len 500 --k-max $kmer  
 
 
 

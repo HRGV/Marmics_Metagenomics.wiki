@@ -35,7 +35,6 @@ Useful examples for your script could be
     lib=1385_A
     readlimit=10000
     threads=5
-    kmer=99 # you should set your kmer variable to 99 when your working with a 150 bp library and to 127 when your working with a 250 bp library
 
 If you then want to access your variable you call them with a $ sign in front.
 
@@ -83,21 +82,21 @@ hdist=1 sets the hamming distance to 1
 
 
 
-## read error correct your reads 
+## Read error correction and assembly pipeline: SPAdes
 
-High-throughput sequencing data comes with a high number of read errors. However, we can correct for them using the high redundancy of our reads. We will read error correct our trimmed and filtered reads using bbnorm:
+We will assemble our reads using SPAdes <http://cab.spbu.ru/software/spades/>, a multi-kmer de Bruijn graph assembler with flexible support for illumina data. SPAdes can occupy the whole server, so we take only 10 processors and 256 GB of RAM at max. The maximum kmer to assemble with depends on the read length of your library, 99 would be a good choice for the 150bp libraries, 127 for the 250 bp libraries.
 
-    bbnorm.sh ecc=t cec=t in=${lib}_ktrimlr_q2.fq.gz out=${lib}_ktrimlr_q2_ecc.fq.gz threads=$threads
+It comes in handy to define the output folder that is defined with -o with a variable that you can later reuse.
 
-ecc= enables read error correction
-cec= presets for correcting parameters 
+    as=${lib}_SP310 #rename for your assembly name of choice
+    spades.py -k 21,33,55,77 -o $as --12 ./${lib}_all_fr_ktrimlr_q2.fq.gz -t 10 -m 256 --phred-offset 33  
 
-
-## metagenomic assembly 
-
-Now that the reads are trimmed, filtered and read error corrected, you can start assembling your metagenomes. To save time and memory we will use the MEGAHIT assembler but feel free to also try a SPAdes assembly (documented at the end of this page; in this case you can skip the read error correction with bbnorm).
-
-    megahit --12 ${lib}_ktrimlr_q2_ecc.fq.gz  --presets meta --num-cpu-threads 24 -o ${lib}_megahit_meta --out-prefix $lib_YOURNAME --min-contig-len 500 --k-max $kmer  
+-k defines the kmers to use, you have to provide a list separated with commas  
+-o sets the output directory
+--12 sets the paired end reads that come as a interleaved file  
+-t sets the threads, we use 10  
+-m sets the Gigabytes of RAM to use, 256 is a safe setting for several of you sharing a single server  
+--phred-offset sets the quality score encoding to the sanger typical encoding
 
 
 
@@ -113,25 +112,6 @@ You can now plot the kmer histogram file on a log/log plot and analyze it, e.g. 
 Then you can remove all reads with kmer counts below a cutoff defined that you can define with highbindepth.
 
     bbnorm.sh -Xmx64g in=../trimmed/${lib}_all_fr_ktrimlr_q2.fq.gz lowbindepth=10 highbindepth=25 outhigh=${lib}_all_fr_ktrimlr_q2_k31higher25.fq.gz passes=1 threads=24 overwrite=t;
-
-
-
-
-## Alternative read error correction and assembly pipeline: SPAdes
-
-You can also assemble using SPAdes <http://cab.spbu.ru/software/spades/>, a multi-kmer de Bruijn graph assembler with flexible support for illumina data. SPAdes can occupy the whole server, so we take only 10 processors and 256 GB of RAM at max. The maximum kmer to assemble with depends on the read length of your library, 99 would be a good choice for the 150bp libraries, 127 for the 250 bp libraries.
-
-It comes in handy to define the output folder that is defined with -o with a variable that you can later reuse.
-
-    as=${lib}_SP310 #rename for your assembly name of choice
-    spades.py -k 21,33,55,77 -o $as --12 ./${lib}_all_fr_ktrimlr_q2.fq.gz -t 10 -m 256 --phred-offset 33  
-
--k defines the kmers to use, you have to provide a list separated with commas  
--o sets the output directory
---12 sets the paired end reads that come as a interleaved file  
--t sets the threads, we use 10  
--m sets the Gigabytes of RAM to use, 256 is a safe setting for several of you sharing a single server  
---phred-offset sets the quality score encoding to the sanger typical encoding
 
 
 

@@ -34,6 +34,7 @@ Useful examples for your script could be
 
     lib=1385_A
     readlimit=10000
+    threads=5
 
 If you then want to access your variable you call them with a $ sign in front.
 
@@ -51,11 +52,11 @@ You trim adapters from the left then from the right, in two separate runs, using
 
 To be able to trim we need a reference file for the adapters - the adapters.fa file. You can find the file in your Marmics lecture folder. For convenience, you can create a softlink in you local folder that points to that file.
 
-    ln -s /bioninf/transfer/Marmics_SPMG2017/data/lecture_5_assembly/adapters.fa . 
+    ln -s /bioninf/transfer/Marmics_SPMG2018/lecture_5_assembly/phix-and-truseq.fa . 
 
 **We only use a subset of the reads for the test runs. we do this by using the reads switch with the $readlimit**
 
-    bbduk.sh ref=adapters.fa interleaved=t ktrim=l mink=11 hdist=1 in=./${lib}_all_R1.fq.gz in2=./${lib}_all_R2.fq.gz out=${lib}_all_fr_ktriml.fq.gz overwrite=t reads=$readlimit
+    bbduk.sh ref=adapters.fa interleaved=t ktrim=l mink=11 hdist=1 in=./${lib}_all_R1.fq.gz in2=./${lib}_all_R2.fq.gz out=${lib}_all_fr_ktriml.fq.gz overwrite=t reads=$readlimit threads=$threads
 
 ref= defines the adapter reference file  
 interleaved=t tells bbXXX tools that the read files are processed as paired end files that are in interleaved format.  
@@ -65,10 +66,11 @@ in= and in2= define the read files for read1 and read2
 out= sets the output file for the trimmed reads, we use one output, this will be in interleaved format  
 overwrite=t allows bbXXX tools to overwrite files when already present _USE WITH CAUTION_
 reads= sets the number of reads to be processed. This is for read pairs, so setting it to 10000 will make it process 10000 reads from read1 and from read2.  
+threads= defindes the number of CPUs that are used
 
 In the second adapter trimming run we can also get the quality trimming done, here to a minimal phred quality of 2 and we also set a minimal length of 50
 
-    bbduk.sh ref=/opt/extern/bremen/symbiosis/tools_HGV/adapters.fa interleaved=t ktrim=r trimq=2 qtrim=rl minlength=50 mink=11 hdist=1 in=${lib}_all_fr_ktriml.fq.gz out=${lib}_all_fr_ktrimlr_q2.fq.gz overwrite=t
+    bbduk.sh ref=/opt/extern/bremen/symbiosis/tools_HGV/adapters.fa interleaved=t ktrim=r trimq=2 qtrim=rl minlength=50 mink=11 hdist=1 in=${lib}_all_fr_ktriml.fq.gz out=${lib}_all_fr_ktrimlr_q2.fq.gz overwrite=t threads=$threads
 
 ktrim=r sets the adapter trimming to the right end
 trimq=2 sets a minimal quality of 2 for the quality based trimming
@@ -78,21 +80,16 @@ hdist=1 sets the hamming distance to 1
 
 
 
-## assemble the reads
 
-We assemble using SPAdes <http://cab.spbu.ru/software/spades/>, a multi-kmer de Bruijn graph assembler with flexible support for illumina data. SPAdes can occupy the whole server, so we take only 10 processors and 256 GB of RAM at max. The maximum kmer to assemble with depends on the read length of your library, 99 would be a good choice for the 150bp libraries, 127 for the 250 bp libraries.
+## read error correct your reads 
 
-It comes in handy to define the output folder that is defined with -o with a variable that you can later reuse.
+High-throughput sequencing data comes with a high number of read errors. However, we can correct for them using the high redundancy of our reads. We will read error correct our trimmed and filtered reads using bbnorm:
 
-    as=${lib}_SP310 #rename for your assembly name of choice
-    spades.py -k 21,33,55,77 -o $as --12 ./${lib}_all_fr_ktrimlr_q2.fq.gz -t 10 -m 256 --phred-offset 33  
+    bbnorm.sh ecc=t in=${lib}_ktrimlr_q2.fq.gz out=${lib}_ktrimlr_q2_ecc.fq.gz threads=$threads
 
--k defines the kmers to use, you have to provide a list separated with commas  
--o sets the output directory
---12 sets the paired end reads that come as a interleaved file  
--t sets the threads, we use 10  
--m sets the Gigabytes of RAM to use, 256 is a safe setting for several of you sharing a single server  
---phred-offset sets the quality score encoding to the sanger typical encoding
+ecc= enables read error correction
+
+
 
 ## **OPTIONAL** kmer spectral analysis
 
@@ -106,6 +103,33 @@ You can now plot the kmer histogram file on a log/log plot and analyze it, e.g. 
 Then you can remove all reads with kmer counts below a cutoff defined that you can define with highbindepth.
 
     bbnorm.sh -Xmx64g in=../trimmed/${lib}_all_fr_ktrimlr_q2.fq.gz lowbindepth=10 highbindepth=25 outhigh=${lib}_all_fr_ktrimlr_q2_k31higher25.fq.gz passes=1 threads=24 overwrite=t;
+
+
+
+## metagenomic assembly 
+
+Now that the reads are trimmed, filtered and read error corrected, you can start assembling your metagenomes. To save time and memory we will use the MEGAHIT assembler but feel free to also try a SPAdes assembly (documented at the end of this page; in this case you can skip the read error correction with bbnorm).
+
+
+
+
+
+## Alternative read error correction and assembly pipeline: SPAdes
+
+You can also assemble using SPAdes <http://cab.spbu.ru/software/spades/>, a multi-kmer de Bruijn graph assembler with flexible support for illumina data. SPAdes can occupy the whole server, so we take only 10 processors and 256 GB of RAM at max. The maximum kmer to assemble with depends on the read length of your library, 99 would be a good choice for the 150bp libraries, 127 for the 250 bp libraries.
+
+It comes in handy to define the output folder that is defined with -o with a variable that you can later reuse.
+
+    as=${lib}_SP310 #rename for your assembly name of choice
+    spades.py -k 21,33,55,77 -o $as --12 ./${lib}_all_fr_ktrimlr_q2.fq.gz -t 10 -m 256 --phred-offset 33  
+
+-k defines the kmers to use, you have to provide a list separated with commas  
+-o sets the output directory
+--12 sets the paired end reads that come as a interleaved file  
+-t sets the threads, we use 10  
+-m sets the Gigabytes of RAM to use, 256 is a safe setting for several of you sharing a single server  
+--phred-offset sets the quality score encoding to the sanger typical encoding
+
 
 
 ## map the reads to the scaffolds.fasta file generated by spades to get coverage+GC stats for gbtoolsLight

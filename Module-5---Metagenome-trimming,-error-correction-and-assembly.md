@@ -35,6 +35,7 @@ Useful examples for your script could be
     lib=1385_A
     readlimit=10000
     threads=5
+    kmer=99 # you should set your kmer variable to 99 when your working with a 150 bp library and to 127 when your working with a 250 bp library
 
 If you then want to access your variable you call them with a $ sign in front.
 
@@ -46,6 +47,8 @@ If you want to append something to your variable then put the variable in curly 
     ${lib}_trimmed_reads.fastq.gz
 
 This is called variable expansion and much more powerful - read on e.g. at <https://en.wikibooks.org/wiki/Bourne_Shell_Scripting/Variable_Expansion>
+
+
 
 ## trim the reads
 You trim adapters from the left then from the right, in two separate runs, using bbduk <http://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbduk-guide/>.
@@ -80,14 +83,21 @@ hdist=1 sets the hamming distance to 1
 
 
 
-
 ## read error correct your reads 
 
 High-throughput sequencing data comes with a high number of read errors. However, we can correct for them using the high redundancy of our reads. We will read error correct our trimmed and filtered reads using bbnorm:
 
-    bbnorm.sh ecc=t in=${lib}_ktrimlr_q2.fq.gz out=${lib}_ktrimlr_q2_ecc.fq.gz threads=$threads
+    bbnorm.sh ecc=t cec=t in=${lib}_ktrimlr_q2.fq.gz out=${lib}_ktrimlr_q2_ecc.fq.gz threads=$threads
 
 ecc= enables read error correction
+
+
+
+## metagenomic assembly 
+
+Now that the reads are trimmed, filtered and read error corrected, you can start assembling your metagenomes. To save time and memory we will use the MEGAHIT assembler but feel free to also try a SPAdes assembly (documented at the end of this page; in this case you can skip the read error correction with bbnorm).
+
+    megahit --12 ${lib}_ktrimlr_q2_ecc.fq.gz  --presets meta --num-cpu-threads 24 -o ${lib}_megahit_meta --out-prefix $lib_YOURNAME --min-contig-length 500 --k-max $kmer  
 
 
 
@@ -103,13 +113,6 @@ You can now plot the kmer histogram file on a log/log plot and analyze it, e.g. 
 Then you can remove all reads with kmer counts below a cutoff defined that you can define with highbindepth.
 
     bbnorm.sh -Xmx64g in=../trimmed/${lib}_all_fr_ktrimlr_q2.fq.gz lowbindepth=10 highbindepth=25 outhigh=${lib}_all_fr_ktrimlr_q2_k31higher25.fq.gz passes=1 threads=24 overwrite=t;
-
-
-
-## metagenomic assembly 
-
-Now that the reads are trimmed, filtered and read error corrected, you can start assembling your metagenomes. To save time and memory we will use the MEGAHIT assembler but feel free to also try a SPAdes assembly (documented at the end of this page; in this case you can skip the read error correction with bbnorm).
-
 
 
 

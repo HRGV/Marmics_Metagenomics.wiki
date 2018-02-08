@@ -16,7 +16,7 @@ Log into **bigmem-2** (database is installed only there)
 A final command set to run Kaiju on 100k test reads would be
 
 
-    kaiju -f /scratch/ransorge/kaijuDB/kaiju_nr/kaiju_db_nr_euk.fmi -t /scratch/ransorge/kaijuDB/kaiju_nr/nodes.dmp -i <(zcat     2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz | head -n 400000) -j <(zcat 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz | head -n 400000) -a greedy -e 5 -o 2425_A.100k.kaiju.out.txt
+    kaiju -f /scratch/ransorge/kaijuDB/kaiju_db_nr.fmi -t /scratch/ransorge/kaijuDB/nodes.dmp -i <(zcat     2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz | head -n 400000) -j <(zcat 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz | head -n 400000) -a greedy -e 5 -o 2425_A.100k.kaiju.out.txt
 
 -f sets the database file  
 -t sets the taxonomy tree database  
@@ -27,7 +27,7 @@ A final command set to run Kaiju on 100k test reads would be
 
 To analyze the taxonomic classification on a genus level, reporting all genera that are more than 0.1% abundant you need to run
 
-    kaijuReport -n /scratch/ransorge/kaijuDB/kaiju_nr/names.dmp -t /scratch/ransorge/kaijuDB/kaiju_nr/nodes.dmp -i 2425_A.100k.kaiju.out.txt -o 2425_A.100k.kaiju.summary.txt -r genus -m .1
+    kaijuReport -n /scratch/ransorge/kaijuDB/names.dmp -t /scratch/ransorge/kaijuDB/nodes.dmp -i 2425_A.100k.kaiju.out.txt -o 2425_A.100k.kaiju.summary.txt -r genus -m .1
 
 -n sets the taxonomic names database  
 -t sets the taxonomy tree database  

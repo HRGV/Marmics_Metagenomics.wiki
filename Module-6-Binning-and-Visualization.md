@@ -13,7 +13,7 @@ To visualize our assembly in a coverage-GC plot, we will use [gblite](https://kb
 --> you need the coverage statistics file that you have produced `909_A.covstats.txt`
 
 
-**2. Contig connectivity**
+**2. OPTIONAL Contig connectivity**
 
 Visualize assembly in [Bandage](https://rrwick.github.io/Bandage/) to see which contigs are connected to each other. Read pair information is used to connect two contigs to each other.
 Open program Bandage and import file `assembly-graph.fastg`, then click `draw graph`. The input file is automatically produced by the spades assembler.

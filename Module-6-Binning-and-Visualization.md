@@ -16,7 +16,8 @@ To visualize our assembly in a coverage-GC plot, we will use [gblite](https://kb
 **2. Contig connectivity**
 
 Visualize assembly in [Bandage](https://rrwick.github.io/Bandage/) to see which contigs are connected to each other. Read pair information is used to connect two contigs to each other.
-Open program Bandage and import file `assembly-graph.fastg`, then click `draw graph`. The input file is automatically produced by the spades assembler 
+Open program Bandage and import file `assembly-graph.fastg`, then click `draw graph`. The input file is automatically produced by the spades assembler.
+
 Example for library `909_A`:
 ![assembly graph library 909_A](https://github.com/rbcan/binning/blob/master/909_A.assemblygraph.png)
 

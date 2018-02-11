@@ -1,5 +1,7 @@
 During the assembly session we have produced a mapping file with all reads aligned to our assembly. We also have created a file that contains our coverage statistics.
 
+In this wiki library `909_A` is used as an example. You need to replace it with your library.
+
 ## Visualization of your assembly
 
 Visualization of your assembly helps you to understand how complex your community is and to get an overview of the basic parameters that might help you to tease apart your genomes of interest

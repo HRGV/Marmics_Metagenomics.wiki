@@ -1,10 +1,19 @@
+# Setup you environment
+change samtools PATH and load the qt library
+
+`nano ~./bashrc` 
+
+and add the following lines:
+
+`export PATH=/home/ransorge/SNP_analysis/samtools-0.1.19:$PATH`
+`export LD_LIBRARY_PATH=/bioinf/software/qt/5.4/gcc_64/lib:$LD_LIBRARY_PATH`
+
+If you have another samtools path, just put a # in front of the line to skip it
+
+# Assembly visualization
 During the assembly session we have produced a mapping file with all reads aligned to our assembly. We also have created a file that contains our coverage statistics.
 
 In this wiki library `909_A` is used as an example. You need to replace it with your library.
-
-comment samtools PATH with `nano ~./bashrc` and add the following PATH:
-
-`export PATH=/home/ransorge/SNP_analysis/samtools-0.1.19:$PATH`
 
 ## Visualization of your assembly
 
@@ -22,11 +31,6 @@ To visualize our assembly in a coverage-GC plot, we will use [gblite](https://kb
 Log into bigmem-1 or -2; like:
 
 `ssh bigmem-2`
-
-Change your **~/.bashrc** with `nano ~/.bashrc`
-add the following PATH:
-
-`export LD_LIBRARY_PATH=/bioinf/software/qt/5.4/gcc_64/lib:$LD_LIBRARY_PATH`
 
 Start Bandage from terminal with 
 

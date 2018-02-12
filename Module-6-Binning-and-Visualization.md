@@ -180,7 +180,7 @@ Further options included in gbtools wiki to improve binning
 
 You can get a good idea how complete and clean your genome bins are by looking at the presence of single copy maker genes. Single copy marker genes are different for different levels of taxonomy, e.g. Bacteria share <100 genes while Gammaproteobacteria ~300. To optimally compute the completeness of a genome, one should use the specific gene set for the taxon you are analysing. One tool that fully automates the process of finding the optimal gene set and then calculates completeness for the given gene set is [Checkm](http://ecogenomics.github.io/CheckM/).
 
-Please collect all bins you would like to check in the folder 'checkm_tests' in your course folder. 
+Please collect all bins you would like to check in the folder '/bioinf/transfer/Marmics_SPMG2018/checkm_tests' in your course folder. 
 The files should be labelled 
 
 YOURNAME_LIBRARY_BINDETAILS.fa

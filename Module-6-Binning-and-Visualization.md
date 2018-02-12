@@ -15,18 +15,16 @@ During the assembly session we have produced a mapping file with all reads align
 
 In this wiki library `909_A` is used as an example. You need to replace it with your library.
 
-## Visualization of your assembly
-
 Visualization of your assembly helps you to understand how complex your community is and to get an overview of the basic parameters that might help you to tease apart your genomes of interest
 
-**1. Coverage-GC plot** 
+## 1. Coverage-GC plot
 
 To visualize our assembly in a coverage-GC plot, we will use [gblite](https://kbseah.github.io/gbtlite/).
 
 --> you need the coverage statistics file that you have produced `909_A.covstats.txt`
 
 
-**2. OPTIONAL Contig connectivity**
+## 2. OPTIONAL Contig connectivity
 
 Log into bigmem-1 or -2; like:
 
@@ -41,6 +39,8 @@ Open program Bandage and import file `assembly-graph.fastg`, then click `draw gr
 
 Example for library `909_A`:
 ![assembly graph library 909_A](https://github.com/rbcan/binning/blob/master/909_A.assemblygraph.png)
+
+# Binning of an assembly
 
 ## Automated binning with [MetaBat](https://bitbucket.org/berkeleylab/metabat)
 

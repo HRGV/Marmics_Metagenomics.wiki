@@ -44,6 +44,8 @@ Open program Bandage and import file `assembly-graph.fastg`, then click `draw gr
 Example for library `909_A`:
 ![assembly graph library 909_A](https://github.com/rbcan/binning/blob/master/909_A.assemblygraph.png)
 
+Bandage has many more features - one useful tool is to use BLAST to search e.g. for SSU genes in the assembly that were reconstructed with [phyloFlash](https://github.com/HRGV/phyloFlash) - see module 4. Create a BLAST database and load the rRNAs from phyloFlash that you can find in the LIBNAME.spades_rRNAs.final.fasta file. You can then e.g. draw only contigs that are connected to ceratin rRNAs.
+
 # Binning of an assembly
 
 ## Automated binning with [MetaBat](https://bitbucket.org/berkeleylab/metabat)

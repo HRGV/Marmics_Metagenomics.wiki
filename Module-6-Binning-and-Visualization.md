@@ -23,6 +23,7 @@ To visualize our assembly in a coverage-GC plot, we will use [gblite](https://kb
 
 --> you need the coverage statistics file that you have produced `909_A.covstats.txt`
 
+You can directly load the file generated, but for optimal use, please edit the file and remove the # in the top line in front of ID. This will allow gbtlite to show the contig IDs
 
 ## 2. OPTIONAL Contig connectivity
 

@@ -15,10 +15,18 @@ To visualize our assembly in a coverage-GC plot, we will use [gblite](https://kb
 
 **2. OPTIONAL Contig connectivity**
 
+Log into bigmem-1 or -2; like:
+
+`ssh bigmem-2`
+
 Change your **~/.bashrc** with `nano ~/.bashrc`
 add the following PATH:
 
 `export LD_LIBRARY_PATH=/bioinf/software/qt/5.4/gcc_64/lib:$LD_LIBRARY_PATH`
+
+Start Bandage from terminal with 
+
+`Bandage`
 
 Visualize assembly in [Bandage](https://rrwick.github.io/Bandage/) to see which contigs are connected to each other. Read pair information is used to connect two contigs to each other.
 Open program Bandage and import file `assembly-graph.fastg`, then click `draw graph`. The input file is automatically produced by the spades assembler.

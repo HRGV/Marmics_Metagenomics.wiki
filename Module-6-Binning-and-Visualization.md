@@ -4,7 +4,7 @@ In this wiki library `909_A` is used as an example. You need to replace it with 
 
 comment samtools PATH with `nano ~./bashrc` and add the following PATH:
 
-`/home/ransorge/SNP_analysis/samtools-0.1.19`
+`export PATH=/home/ransorge/SNP_analysis/samtools-0.1.19:$PATH`
 
 ## Visualization of your assembly
 

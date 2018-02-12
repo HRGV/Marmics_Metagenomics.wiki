@@ -57,7 +57,7 @@ MetaBat uses tetranucleotide frequencies and abundance information (as inferred 
 
 This file provides coverage information of each contig to the binning tool. To create this file run the following 3 commands:
 
-    samtools sort 909_A.bam -o 909_A.sort.bam
+    samtools sort 909_A.bam 909_A.sort.bam
 
     samtools index 909_A.sort.bam
 

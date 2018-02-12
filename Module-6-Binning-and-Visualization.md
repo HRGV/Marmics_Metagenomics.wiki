@@ -9,6 +9,8 @@ and add the following lines:
 
 `export LD_LIBRARY_PATH=/bioinf/software/qt/5.4/gcc_64/lib:$LD_LIBRARY_PATH`
 
+`export PATH=/bioinf/transfer/Marmics_SPMG2018/software/metabat/:$PATH`
+
 If you have another samtools path, just put a # in front of the line to skip it
 
 # Assembly visualization

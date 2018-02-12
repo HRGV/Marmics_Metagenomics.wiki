@@ -98,8 +98,7 @@ Then install required libraries:
 
     install.packages("/home/ransorge/teaching/R_packages/Rcpp_0.12.15.tar.gz",repos=NULL,type="source")
 
-
-    install.packages("/home/ransorge/teaching/R_packages/ply_1.8.4.tar.gz",repos=NULL,type="source")
+    install.packages("/home/ransorge/teaching/R_packages/plyr_1.8.4.tar.gz",repos=NULL,type="source")
 
     install.packages("/home/ransorge/teaching/R_packages/sp_1.2-7.tar.gz",repos=NULL,type="source")
 

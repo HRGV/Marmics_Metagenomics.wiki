@@ -6,6 +6,7 @@ change samtools PATH and load the qt library
 and add the following lines:
 
 `export PATH=/home/ransorge/SNP_analysis/samtools-0.1.19:$PATH`
+
 `export LD_LIBRARY_PATH=/bioinf/software/qt/5.4/gcc_64/lib:$LD_LIBRARY_PATH`
 
 If you have another samtools path, just put a # in front of the line to skip it

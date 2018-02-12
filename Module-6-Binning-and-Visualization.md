@@ -174,7 +174,12 @@ Further options included in gbtools wiki to improve binning
 **Use PhylaAmphora to assign marker genes**
 **extract 16S rRNA info**
 
-## Other binning resources
+# Check the quality of your genome-bins
+
+You can get a good idea how complete and clean your genome bins are by looking at the presence of single copy maker genes. One tool that fully automates this process is [Checkm] (http://ecogenomics.github.io/CheckM/) 
+Please collect all bins you would like to check in the folder 'checkm_tests' in your course folder. The files should be labelled YOURNAME_LIBRARY_BINDETAILS.fa, we will then collectively run the analysis for you.
+
+# Other binning resources
 
 **Binning and visualization**
 

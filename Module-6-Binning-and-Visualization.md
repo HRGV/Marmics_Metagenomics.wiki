@@ -1,7 +1,7 @@
 # Setup you environment
 change samtools PATH and load the qt library
 
-`nano ~./bashrc` 
+`nano ~/.bashrc` 
 
 and add the following lines:
 

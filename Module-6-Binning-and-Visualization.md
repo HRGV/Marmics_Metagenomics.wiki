@@ -187,7 +187,7 @@ YOURNAME_LIBRARY_BINDETAILS.fa
 
 we will then collectively run the analysis for you with the following command:
 
-    checkm taxonomy_wf phylum  Gammaproteobacteria ../checkm_tests/ ./checkm_Gammaproteobacteria -t 16 > checkm_all_Gammaproteobacteria_v1.txt
+    checkm taxonomy_wf class Gammaproteobacteria ../checkm_tests/ ./checkm_Gammaproteobacteria -t 16 -x fa > checkm_all_Gammaproteobacteria_v1.txt
 
 ## rRNAs and tRNAs
 Every bacterial genome should have rRNAS - at least one 16S and one 23S rRNA  - as well as a good set of tRNAs that cover the amino acids that are encoded for in the coding sequences.

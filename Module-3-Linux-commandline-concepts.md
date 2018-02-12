@@ -44,13 +44,11 @@ to change the permissions on a given folder you can always
 You can pimp your settings for the history to avoid duplication and to save and reload after every command.
 Simply add the following section to your .bashrc file
 
-    #HIST
-    
+    ##HIST
     # avoid duplicates..
     export HISTCONTROL=ignoredups:erasedups
     # append history entries..
     shopt -s histappend
-
     # After each command, save and reload history
     export PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}history -a; history -c; history -r"
 

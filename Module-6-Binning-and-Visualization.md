@@ -2,6 +2,10 @@ During the assembly session we have produced a mapping file with all reads align
 
 In this wiki library `909_A` is used as an example. You need to replace it with your library.
 
+comment samtools PATH with `nano ~./bashrc` and add the following PATH:
+
+`/home/ransorge/SNP_analysis/samtools-0.1.19`
+
 ## Visualization of your assembly
 
 Visualization of your assembly helps you to understand how complex your community is and to get an overview of the basic parameters that might help you to tease apart your genomes of interest

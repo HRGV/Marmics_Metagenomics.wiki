@@ -48,9 +48,9 @@ The RNA-Seq reads are in bioinf/transfer/Marmics_SPMG2018/transcriptomic_reads/L
 -s standard deviation of fragment length - in our case about 50
 -t threads to be used, 6 is more than enough
 
-In your output folder, you will find a file called abundances.tsv that are your expression profiles. Sadly the file misses the much sought for annotations. 
+In your output folder, you will find a file called abundances.tsv that are your expression profiles. Sadly the file misses the annotations, that would make the file hard to interpret
 
-## Fix expression files with a little command line magic
+## Add annotations to expression files with a little command line magic
 
 First lets collect the headers from our fasta files that contain the annotations
 

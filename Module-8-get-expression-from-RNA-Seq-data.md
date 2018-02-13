@@ -27,15 +27,15 @@ The RAST annotations have an annoying structure, you can fix the headers with a 
 
 Replace the XYZ with a shortcut for your symbiont - e.g. LVs for Leptonemella vicina symbiont
 
+# Call expression with kallisto
+[Kallisto](https://pachterlab.github.io/kallisto/) will quantify the transcription for the genes in the database using the total-RNA-Seq reads we generated. Kallisto is superfast, anything you do from now on can be run on a 5-year old Laptop...
+
 ## Index for kallisto
 To be able to use the gene database with kallisto, you need to index it. That only needs to be done once
 
     kallisto index -i YOUR_GENOME_CDS YOUR_GENOME_CDS_fixed.fasta
 
 -i indicates the name of the index to be generated from the .fasta file
-
-# Call expression with kallisto
-[Kallisto](https://pachterlab.github.io/kallisto/) will quantify the transcription for the genes in the database using the total-RNA-Seq reads we generated. 
 
 ## get your reads
 The RNA-Seq reads are in bioinf/transfer/Marmics_SPMG2018/transcriptomic_reads/Leptonemella/. Please link the libraries you want to analyze into your folder using `ln -s`. As always you can simplify your link names...

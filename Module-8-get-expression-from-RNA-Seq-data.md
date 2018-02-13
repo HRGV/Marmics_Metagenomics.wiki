@@ -4,7 +4,7 @@ That's too easy (and we did it already for you...)
 ## Download the annotated genome as a genbank file
 In the job details of a RAST annotated genome you can download a Genbank formatted file
 
-## convert the genbank file into a fasta file of all coding sequences
+## _OPTIONAL_ convert the genbank file into a fasta file of all coding sequences
 To be able to quantify expression we need a gene database - a fasta file with all the genes as separate fasta sequences. We also want annotations for each gene in the description for each fasta sequence. This can be done with a little script called [genbank_to_fasta.py](https://github.com/arundurvasula/FPS-repository/blob/master/genbank_to_fasta.py)
 
     genbank_to_fasta.py -i YOUR_GENOME.gbk --out YOUR_GENOME_CDS.fasta -s nt -f CDS -q gene,product

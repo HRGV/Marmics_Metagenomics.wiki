@@ -22,7 +22,7 @@ If we use a for loop we can automatically do this for all the fasta files in the
 
      for n in *.fasta; do barrnap $n; done
 
-##inspect headers to look at the coverages of all contigs
+## inspect headers to look at the coverages of all contigs
 SPAdes encodes both length and Coverage in the header of a scaffold
 e.g. >NODE_60803+_length_9320_cov_122.682
 
@@ -42,8 +42,8 @@ we can use bbmap with the reads of the library to get the coverage, GC etc. with
 
 We could then upload the covstats data into gblite and look where the contig falls compared to the cloud of other contigs.
 
-#play with tRNAs
-##Aragorn
+# play with tRNAs
+## Aragorn
 _Aragorn_ is Arathorn's sun, but also a neat program to search for tRNAs
 
      aragorn YOURFASTA.fasta 
@@ -58,7 +58,7 @@ Now because we are lazy we want the work done by the machine, for all libraries!
 
 *Did you compare the reported number to the number given at the end of a normal _aragorn_ run?*
 
-##do we have all tRNAs?
+## do we have all tRNAs?
 The headers of the fasta files also contain the amino acid the tRNA serves for, we could use this list and some sorting and counting to get the numbers of amino acids that are encoded for.
 
 We 
@@ -74,25 +74,25 @@ as you see - all of this can be done with _grep_, _cut_, _sort_ and _wc_
 
      for n in *.fasta; do echo $n; aragorn -t -fon $n | grep '>' | cut -d' ' -f2 | cut -d'-' -f2 | cut -d '(' -f1 |sort -u |wc -l; done
 
-#CDS prediction
-##prodigal
+# CDS prediction
+## prodigal
 _prodigal_ predicts coding sequences of a multifasta file and can e.g. write a genbank or gff file for these annotations. 
 
     prodigal -i YOURFASTA.fasta -f gff -o YOURFASTA.gff
 
 Explore the options you have with prodigal - how can you e.g. get the predicted peptides?
 
-##bedtools
+# _OPTIONAL_ bedtools
 A powerful toolset to work with genomic annotations in gff format are the bedtools suite. They can read annotation files and the corresponding .fasta files and process them in various ways - <http://bedtools.readthedocs.io/en/latest/>
 
 'bedtools nuc' profiles the nucleotides sequences that were annotated and e.g. calculates their length or GC content.
 'bedtools getfasta' can give you the fasta for e.g. the annotations in a .gff file
 
-##How many protein coding sequences are in your genome bin?
+## How many protein coding sequences are in your genome bin?
 
 you need to count fasta sequences in a multifasta...  da, that's easy!
 
-##What are the proteins that are encoded with the highest GC?
+## What are the proteins that are encoded with the highest GC?
 
 To search for the proteins encoded with the highest GC and then extract those gene products one could e.g.
 

@@ -62,10 +62,14 @@ paste glues together two inputs, line by line - here we call two commands, head 
 
 Now lets do the same for the data
 
-paste <(tail -n +2 ./3421B_on_LAs_909_CDS/abundance.tsv) <(cut LAs_909_CDS.headers.txt -d' ' -f2-) > 3421B_on_LAs_909_CDS_expression_noheader.tsv
+    paste <(tail -n +2 ./3421B_on_LAs_909_CDS/abundance.tsv) <(cut LAs_909_CDS.headers.txt -d' ' -f2-) > 3421B_on_LAs_909_CDS_expression_noheader.tsv
 
-We now pasted everything but the first line of the abundance file with the description part of the fasta headers. Let's add the header and we are done:
+We now pasted everything but the first line of the abundance file with the description part of the fasta headers. Let's add the header using cat and we are done:
 
-cat transcription_header.txt 3421B_on_LAs_909_CDS_expression_noheader.tsv > 3421B_on_LAs_909_CDS_expression.tsv
+    cat transcription_header.txt 3421B_on_LAs_909_CDS_expression_noheader.tsv > 3421B_on_LAs_909_CDS_expression.tsv
 
+Hmm, but that list is awful, it is sorted by the genes and not the transcription! To change this you can finally use &&!
 
+    (head -n 1 3421B_on_LAs_909_CDS_expression.tsv && tail -n +2 3421B_on_LAs_909_CDS_expression.tsv | sort -k5 -rV) > 3421B_on_LAs_909_CDS_expression.sorted.tsv
+
+Have analyzing what your bug was doing when you killed it!

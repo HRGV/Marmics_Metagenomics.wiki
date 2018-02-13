@@ -1,8 +1,6 @@
 # Annotate with RAST
 That's too easy (and we did it already for you...)
 
-# Call expression with kallisto
-
 ## Download the annotated genome as a genbank file
 In the job details of a RAST annotated genome you can download a Genbank formatted file
 

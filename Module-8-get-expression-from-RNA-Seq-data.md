@@ -1,6 +1,7 @@
-# Annotated with RAST
+# Annotate with RAST
+That's too easy (and we did it already for you...)
 
-# Call transcription values with kallisto
+# Call expression with kallisto
 
 ## Download the annotated genome as a genbank file
 In the job details of a RAST annotated genome you can download a Genbank formatted file
@@ -36,11 +37,12 @@ To be able to use the gene database with kallisto, you need to index it. That on
 # Call expression with kallisto
 [Kallisto](https://pachterlab.github.io/kallisto/) will quantify the transcription for the genes in the database using the total-RNA-Seq reads we generated. 
 
+## get your reads
 The RNA-Seq reads are in bioinf/transfer/Marmics_SPMG2018/transcriptomic_reads/Leptonemella/. Please link the libraries you want to analyze into your folder using `ln -s`. As always you can simplify your link names...
 
     ln -s /bioinf/transfer/Marmics_SPMG2018/transcriptomic_reads/Leptonemella/3421_B_run472_TCCAGTCG_S54_L005_R1_001.fastq.gz LA_3421_B_rna.fq.gz
 
-Then you can call kallisto with the reference and the reads
+## Call kallisto with the reference and the reads
 
     kallisto quant -i YOUR_GENOME_CDS -o RNA-Seq-lib_on_YOUR_GENOME_CDS -b 100 --single LA_3421_B_rna.fq.gz -l 300 -s 20 -t 6
 
@@ -48,7 +50,9 @@ Then you can call kallisto with the reference and the reads
 -s standard deviation of fragment length - in our case about 50
 -t threads to be used, 6 is more than enough
 
-In your output folder, you will find a file called abundances.tsv that are your expression profiles. Sadly the file misses the much sought for annotations. We can fix this with a little commandline magic
+In your output folder, you will find a file called abundances.tsv that are your expression profiles. Sadly the file misses the much sought for annotations. 
+
+## Fix expression files with a little command line magic
 
 First lets collect the headers from our fasta files that contain the annotations
 
@@ -68,7 +72,9 @@ We now pasted everything but the first line of the abundance file with the descr
 
     cat transcription_header.txt 3421B_on_LAs_909_CDS_expression_noheader.tsv > 3421B_on_LAs_909_CDS_expression.tsv
 
-Hmm, but that list is awful, it is sorted by the genes and not the transcription! To change this you can finally use &&!
+## Sort the expression profiles from high to low expression
+
+Hmm, but that last list was awful, it is sorted by the genes and not the transcription! To change this you can finally use &&!
 
     (head -n 1 3421B_on_LAs_909_CDS_expression.tsv && tail -n +2 3421B_on_LAs_909_CDS_expression.tsv | sort -k5 -rV) > 3421B_on_LAs_909_CDS_expression.sorted.tsv
 

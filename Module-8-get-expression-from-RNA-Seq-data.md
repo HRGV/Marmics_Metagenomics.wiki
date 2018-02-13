@@ -6,7 +6,7 @@
 In the job details of a RAST annotated genome you can download a Genbank formatted file
 
 ## convert the genbank file into a fasta file of all coding sequences
-To be able to quantify expression we need a gen database - a fasta file with all the genes as separate fasta sequences. We also want annotations for each gene in the description for each fasta sequence. This can be done with a little script called [genbank_to_fasta.py](https://github.com/arundurvasula/FPS-repository/blob/master/genbank_to_fasta.py)
+To be able to quantify expression we need a gene database - a fasta file with all the genes as separate fasta sequences. We also want annotations for each gene in the description for each fasta sequence. This can be done with a little script called [genbank_to_fasta.py](https://github.com/arundurvasula/FPS-repository/blob/master/genbank_to_fasta.py)
 
     genbank_to_fasta.py -i YOUR_GENOME.gbk --out YOUR_GENOME_CDS.fasta -s nt -f CDS -q gene,product
 
@@ -16,12 +16,15 @@ To be able to quantify expression we need a gen database - a fasta file with all
 -f features to be written, in our case CDS
 -q descriptions to be added to the header, gene and gene product
 
+In your case, we have generated the files for you already, look for the *feature_dna* files in the folder
+bioinf/transfer/Marmics_SPMG2018/assembly-and-binning/annotations/
+
 ## Fix your fasta headers
-The RAST annotations have an annoying structure, you can fix the headers with a simple substution using sed
+The RAST annotations have an annoying structure, you can fix the headers with a simple substitution using sed
 
-    sed 's/SEED:fig/XYZ/' YOUR_GENOME_CDS.fasta > YOUR_GENOME_CDS_fixed.fasta
+    sed 's/fig/XYZ/' YOUR_GENOME_CDS.fasta > YOUR_GENOME_CDS_fixed.fasta
 
-Replace the XYZ with a shortcut for your symbiont - e.g. LVS for Leptonemella vicina symbiont
+Replace the XYZ with a shortcut for your symbiont - e.g. LVs for Leptonemella vicina symbiont
 
 ## Index for kallisto
 To be able to use the gene database with kallisto, you need to index it. That only needs to be done once
@@ -33,12 +36,36 @@ To be able to use the gene database with kallisto, you need to index it. That on
 # Call expression with kallisto
 [Kallisto](https://pachterlab.github.io/kallisto/) will quantify the transcription for the genes in the database using the total-RNA-Seq reads we generated. 
 
-    kallisto quant -i YOUR_GENOME_CDS -o RNA-Seq-lib_on_YOUR_GENOME_CDS -b 100 --single RNA-Seq-lib.fastq.gz -l 300 -s 20 -t 6
+The RNA-Seq reads are in bioinf/transfer/Marmics_SPMG2018/transcriptomic_reads/Leptonemella/. Please link the libraries you want to analyze into your folder using `ln -s`. As always you can simplify your link names...
+
+    ln -s /bioinf/transfer/Marmics_SPMG2018/transcriptomic_reads/Leptonemella/3421_B_run472_TCCAGTCG_S54_L005_R1_001.fastq.gz LA_3421_B_rna.fq.gz
+
+Then you can call kallisto with the reference and the reads
+
+    kallisto quant -i YOUR_GENOME_CDS -o RNA-Seq-lib_on_YOUR_GENOME_CDS -b 100 --single LA_3421_B_rna.fq.gz -l 300 -s 20 -t 6
 
 -l gives fragment length of the library - you can get this from your sequencing center, in our case about 300
 -s standard deviation of fragment length - in our case about 50
 -t threads to be used, 6 is more than enough
 
-In your output folder, you will find a file called abundances.tsv, that are your expression profiles
+In your output folder, you will find a file called abundances.tsv that are your expression profiles. Sadly the file misses the much sought for annotations. We can fix this with a little commandline magic
+
+First lets collect the headers from our fasta files that contain the annotations
+
+    grep '>' LAs_909_CDS_fixed.fasta | sed 's/>//g' > LAs_909_CDS.headers.txt 
+
+The headers and the abundances files are sorted the same way, this allows us to merge the two files. But wait, there is a header line in the abundances file, that needs to be kept and amended!
+
+    paste <(head -n 1 ./3421B_on_LAs_909_CDS/abundance.tsv) <(echo "annotation") > transcription_header.txt
+
+paste glues together two inputs, line by line - here we call two commands, head and echo and paste the line into the new header and write it into a file
+
+Now lets do the same for the data
+
+paste <(tail -n +2 ./3421B_on_LAs_909_CDS/abundance.tsv) <(cut LAs_909_CDS.headers.txt -d' ' -f2-) > 3421B_on_LAs_909_CDS_expression_noheader.tsv
+
+We now pasted everything but the first line of the abundance file with the description part of the fasta headers. Let's add the header and we are done:
+
+cat transcription_header.txt 3421B_on_LAs_909_CDS_expression_noheader.tsv > 3421B_on_LAs_909_CDS_expression.tsv
 
 

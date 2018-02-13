@@ -54,26 +54,26 @@ In your output folder, you will find a file called abundances.tsv that are your 
 
 First lets collect the headers from our fasta files that contain the annotations
 
-    grep '>' LAs_909_CDS_fixed.fasta | sed 's/>//g' > LAs_909_CDS.headers.txt 
+    grep '>' YOUR_GENOME_CDS_fixed.fasta | sed 's/>//g' >  YOUR_GENOME_CDS_fixed.headers.txt 
 
 The headers and the abundances files are sorted the same way, this allows us to merge the two files. But wait, there is a header line in the abundances file, that needs to be kept and amended!
 
-    paste <(head -n 1 ./3421B_on_LAs_909_CDS/abundance.tsv) <(echo "annotation") > transcription_header.txt
+    paste <(head -n 1 ./RNA-Seq-lib_on_YOUR_GENOME_CDS/abundance.tsv) <(echo "annotation") > transcription_header.txt
 
 paste glues together two inputs, line by line - here we call two commands, head and echo and paste the line into the new header and write it into a file
 
 Now lets do the same for the data
 
-    paste <(tail -n +2 ./3421B_on_LAs_909_CDS/abundance.tsv) <(cut LAs_909_CDS.headers.txt -d' ' -f2-) > 3421B_on_LAs_909_CDS_expression_noheader.tsv
+    paste <(tail -n +2 ./RNA-Seq-lib_on_YOUR_GENOME_CDS/abundance.tsv) <(cut YOUR_GENOME_CDS_fixed.headers.txt -d' ' -f2-) > RNA-Seq-lib_on_YOUR_GENOME_CDS_expression_noheader.tsv
 
 We now pasted everything but the first line of the abundance file with the description part of the fasta headers. Let's add the header using cat and we are done:
 
-    cat transcription_header.txt 3421B_on_LAs_909_CDS_expression_noheader.tsv > 3421B_on_LAs_909_CDS_expression.tsv
+    cat transcription_header.txt RNA-Seq-lib_on_YOUR_GENOME_CDS_expression_noheader.tsv > RNA-Seq-lib_on_YOUR_GENOME_CDS_expression.tsv
 
 ## Sort the expression profiles from high to low expression
 
 Hmm, but that last list was awful, it is sorted by the genes and not the transcription! To change this you can finally use &&!
 
-    (head -n 1 3421B_on_LAs_909_CDS_expression.tsv && tail -n +2 3421B_on_LAs_909_CDS_expression.tsv | sort -k5 -rV) > 3421B_on_LAs_909_CDS_expression.sorted.tsv
+    (head -n 1 RNA-Seq-lib_on_YOUR_GENOME_CDS_expression.tsv && tail -n +2 RNA-Seq-lib_on_YOUR_GENOME_CDS_expression.tsv | sort -k5 -rV) > RNA-Seq-lib_on_YOUR_GENOME_CDS_expression_sorted.tsv
 
 Have analyzing what your bug was doing when you killed it!

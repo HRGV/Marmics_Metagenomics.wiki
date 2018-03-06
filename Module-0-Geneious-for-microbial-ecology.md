@@ -10,7 +10,7 @@ Description: 16S_Type_strains
 tick type - nucleotide
 
 ## Install plugins for alignments and trees
->Tools >Preferences -- Tab Plugins&Features
+\> Tools >Preferences -- Tab Plugins&Features
 mafft
 fasttree
 optionally you can get other phylogenetic tools such as PHYML, RAXML, MrBayes
@@ -43,12 +43,12 @@ include an outgroup in your analysis if you want to be able to root the tree! An
 ## align sequences
 select sequences for analysis - references and your target sequences
 use mafft to align sequences
-> Align/Assemble > Multiple Align > MAFFT Alignment
+\> Align/Assemble > Multiple Align > MAFFT Alignment
 * check 'automatically determine sequences direction' to make sure that orientation is OK
 
 ## calculate tree
 fasttree gives quick tree for overview
->Tree > FastTree
+\> Tree > FastTree
 choose GTR and Gamma20 optimization
 
 ## inspect tree

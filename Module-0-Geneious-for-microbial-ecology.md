@@ -22,13 +22,13 @@ if you drag and drop between folders, sequences are usually moved. If you want t
 # Sanger sequence analysis
 
 ## import .AB1 files from sanger sequencing
->File > Import > from File
+\> File > Import > from File
 you can find the files in the owncloud folder... 
 If you are directly processing Sanger data e.g. from the ABI machine inhouse, just select all .abi files by entering *.abi
 
 ## assemble forward and reverse reads to generate assembled consensus
 select all files you want to assemble
-> Align/Assemble > De novo Assemble
+\> Align/Assemble > De novo Assemble
 Check the box on top - assemble by XX part of the name separated by _/- make your choice according to the sequence names e.g. with sequences looking like 'SYLT17-66_3FNem_MSA_7656_E09_2018-01-18.ab1' you would choose assemble by 1st part of the name separated by and _Underscore - the assembled sequences would then be called SYLT17-66
 Check all boxes in the RESULTS section
 Your assembled consensus sequences will be in the subfolder in a sequence list called 'Consensus Sequences'

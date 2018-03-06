@@ -29,9 +29,10 @@ If you are directly processing Sanger data e.g. from the ABI machine inhouse, ju
 ## assemble forward and reverse reads to generate assembled consensus
 select all files you want to assemble
 \> Align/Assemble > De novo Assemble
-Check the box on top - assemble by XX part of the name separated by _/- make your choice according to the sequence names e.g. with sequences looking like 'SYLT17-66_3FNem_MSA_7656_E09_2018-01-18.ab1' you would choose assemble by 1st part of the name separated by and _Underscore - the assembled sequences would then be called SYLT17-66
-Check all boxes in the RESULTS section
+Check the box on top - assemble by XX part of the name separated by _/- make your choice according to the sequence names e.g. with sequences looking like 'SYLT17-66_3FNem_MSA_7656_E09_2018-01-18.ab1' you would choose assemble by 1st part of the name separated by and _Underscore - the assembled sequences would then be called SYLT17-66. 
+Check all boxes in the RESULTS section. In the trim before assembly section you should select 'retrim' to make shure you feed trimmed sequenced to the assembly process. You can check the trimming options - you want to trim from 3' and 5' and with a maximum error 0.005. If you have sequences that come from cloning inserts you might also want to screen for cloning vector contamination.
 Your assembled consensus sequences will be in the subfolder in a sequence list called 'Consensus Sequences'
+If you have leftover reads that were not assembled you can find them in a sequence list called 'Unused Reads'. 
 
 ## get reference sequences
 import from file

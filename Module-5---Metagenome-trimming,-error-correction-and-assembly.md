@@ -78,10 +78,10 @@ In the second adapter trimming run, we can also get the quality trimming done, h
 
     bbduk.sh ref=/opt/extern/bremen/symbiosis/tools_HGV/adapters.fa interleaved=t ktrim=r trimq=2 qtrim=rl minlength=50 mink=11 hdist=1 in=${lib}_all_fr_ktriml.fq.gz out=${lib}_all_fr_ktrimlr_q2.fq.gz overwrite=t threads=$threads
 
-`ktrim=r` sets the adapter trimming to the right end
-`trimq=2` sets a minimal quality of 2 for the quality based trimming
-`qtrim=rl` sets the quality trimming to be performed from both sides of the read
-`minlength=50`  set the minimal length of reads to keep to 50bp  
+`ktrim=r` sets the adapter trimming to the right end \
+`trimq=2` sets a minimal quality of 2 for the quality based trimming \
+`qtrim=rl` sets the quality trimming to be performed from both sides of the read \
+`minlength=50`  set the minimal length of reads to keep to 50bp  \
 `hdist=1` sets the hamming distance to 1
 
 

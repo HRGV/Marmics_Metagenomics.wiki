@@ -13,7 +13,7 @@ tick type - nucleotide
 \> Tools >Preferences -- Tab Plugins&Features\
 mafft\
 fasttree\
-optionally you can get other phylogenetic tools such as PHYML, RAXML, MrBayes
+optionally you can get other phylogenetic tools such as PHYML, RAxML, MrBayes
 
 # Geneious GUI tips
 ## copy sequences

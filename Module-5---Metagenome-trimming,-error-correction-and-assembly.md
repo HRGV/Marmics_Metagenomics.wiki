@@ -72,7 +72,7 @@ To be able to trim, we need a reference file for the adapters - the `adapters.fa
 `out=` sets the output file for the trimmed reads, we use one output, this will be in interleaved format \
 `overwrite=t` allows BBXXX tools to overwrite files when already present _USE WITH CAUTION_ \
 `reads=` sets the number of reads to be processed. This is for read pairs, so setting it to 10000 will make it process 10000 reads from read1 and from read2.  \
-`threads=` defines the number of CPUs that are used \
+`threads=` defines the number of CPUs that are used 
 
 In the second adapter trimming run, we can also get the quality trimming done, here to a minimal phred quality of 2 and we also set a minimal length of 50
 

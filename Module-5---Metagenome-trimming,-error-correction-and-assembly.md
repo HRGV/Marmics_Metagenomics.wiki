@@ -26,7 +26,7 @@ To run a bash script you use the scripting host sh.
 
 ## Comments
 
-Comments can be inserted with the `\#` character. You can also use the `\#` to 'comment out' commands you do not want to run e.g. in a test run.
+Comments can be inserted with the `#` character. You can also use the `#` to 'comment out' commands you do not want to run e.g. in a test run.
 
     # this is a comment
     # echo 'Hello world' is not executed

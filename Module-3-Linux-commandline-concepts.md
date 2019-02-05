@@ -11,17 +11,17 @@ A softlink is very helpful to avoid having the same data copied all over the fil
      ln -s ../raw_files/*.gz .
 
 ## append additions to your $PATH variable to your commandline configuration
-Your command prompt and environment is largely defined in a file ~/.bashrc 
+Your command prompt and environment is largely defined in a file `~/.bashrc` 
 We have quite a few paths that you want to add to conveniently run software tools. The necessary paths are in file 
-/bioinf/transfer/Marmics_SPMG2018/data/lecture_3_linux/addtobashrc.txt
+`/bioinf/transfer/Marmics_SPMG2019/data/lecture_3_linux/addtobashrc.txt`
 
      cat /bioinf/transfer/Marmics_SPMG2018/lecture_3_linux/addtobashrc.txt >> ~/.bashrc
 
-adds this information to your .bashrc
+adds this information to your `.bashrc`
 
      source ~/.bashrc
 
-loads the new .bashrc
+loads the new `.bashrc`
 
 You can then test the setting using e.g.
      env
@@ -42,7 +42,7 @@ to change the permissions on a given folder you can always
 
 ## pimp your history
 You can pimp your settings for the history to avoid duplication and to save and reload after every command.
-Simply add the following section to your .bashrc file
+Simply add the following section to your `.bashrc` file
 
     ##HIST
     # avoid duplicates..

@@ -14,9 +14,9 @@ and add the following lines:
 If you have another samtools path, just put a # in front of the line to skip it
 
 # Assembly visualization
-During the assembly session we have produced a mapping file with all reads aligned to our assembly. We also have created a file that contains our coverage statistics.
+During the assembly session, we have produced a mapping file with all reads aligned to our assembly. We also have created a file that contains our coverage statistics.
 
-In this wiki library `909_A` is used as an example. You need to replace it with your library.
+In this wiki library, `909_A` is used as an example. You need to replace it with your library.
 
 Visualization of your assembly helps you to understand how complex your community is and to get an overview of the basic parameters that might help you to tease apart your genomes of interest
 
@@ -44,7 +44,7 @@ Open program Bandage and import file `assembly-graph.fastg`, then click `draw gr
 Example for library `909_A`:
 ![assembly graph library 909_A](https://github.com/rbcan/binning/blob/master/909_A.assemblygraph.png)
 
-Bandage has many more features - one useful tool is to use BLAST to search e.g. for SSU genes in the assembly that were reconstructed with [phyloFlash](https://github.com/HRGV/phyloFlash) - see module 4. Create a BLAST database and load the rRNAs from phyloFlash that you can find in the LIBNAME.spades_rRNAs.final.fasta file. You can then e.g. draw only contigs that are connected to ceratin rRNAs.
+Bandage has many more features - one useful tool is to use BLAST to search e.g. for SSU genes in the assembly that were reconstructed with [phyloFlash](https://github.com/HRGV/phyloFlash) - see module 4. Create a BLAST database and load the rRNAs from phyloFlash that you can find in the `LIBNAME.spades_rRNAs.final.fasta` file. You can then e.g. draw only contigs that are connected to certain rRNAs.
 
 # Binning of an assembly
 
@@ -97,7 +97,7 @@ Now we want to see which contigs were grouped together into separate bins by Met
 
 ##  Visualization of bin with gbtools
 
-**Before you do anything you need to delete the # in the beginning of your covstats file:**
+**Before you do anything you need to delete the `#` in the beginning of your covstats file:**
 
 `nano 909_A.covstats.txt`
 
@@ -180,12 +180,12 @@ Further options included in gbtools wiki to improve binning
 
 # Check the quality of your genome-bins
 ## Conserved marker gene counts
-You can get a good idea how complete and clean your genome bins are by looking at the presence of single copy maker genes. Single copy marker genes are different for different levels of taxonomy, e.g. Bacteria share <100 genes while Gammaproteobacteria ~300. To optimally compute the completeness of a genome, one should use the specific gene set for the taxon you are analysing. One tool that fully automates the process of finding the optimal gene set and then calculates completeness for the given gene set is [Checkm](http://ecogenomics.github.io/CheckM/).
+You can get a good idea how complete and clean your genome bins are by looking at the presence of single copy maker genes. Single copy marker genes are different for different levels of taxonomy, e.g. Bacteria share <100 genes while Gammaproteobacteria ~300. To optimally compute the completeness of a genome, one should use the specific gene set for the taxon you are analyzing. One tool that fully automates the process of finding the optimal gene set and then calculates completeness for the given gene set is [Checkm](http://ecogenomics.github.io/CheckM/).
 
-Please collect all bins you would like to check in the folder '/bioinf/transfer/Marmics_SPMG2018/checkm_tests' in your course folder. 
+Please collect all bins you would like to check in the folder `/bioinf/transfer/Marmics_SPMG2019/checkm_tests` in your course folder. \
 The files should be labelled 
 
-YOURNAME_LIBRARY_BINDETAILS.fa
+`YOURNAME_LIBRARY_BINDETAILS.fa`
 
 we will then collectively run the analysis for you with the following command:
 

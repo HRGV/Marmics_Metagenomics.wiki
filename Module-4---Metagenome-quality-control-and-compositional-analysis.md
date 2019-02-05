@@ -4,12 +4,12 @@ We have looked at the metagenomic libraries from a read quality and DNA composit
 
 We want to address the simple question - What is in the library?
 
-There are multiple tools available to analyze the composition of a metagenomic read sets at the read level, we have selected two that are complementary in their approach.
+There are multiple tools available to analyze the composition of metagenomic read sets at the read level, we have selected two that are complementary in their approach.
 
-##Kaiju
+##Kaiju\
 **Kaiju** - it classifies the reads on the protein level against several available databases. The most comprehensive database implemented for Kaiju are all bacterial, archaeal and small eukaryote sequences in nr. For detailed instructions how to install and run Kaiju, refer to their [[readme|https://github.com/bioinformatics-centre/kaiju/blob/master/README.md]].
 
-_NOTE_ Kaiju only accepts fastq files that are uncompressed, but uncompressed read files are 3x as big as the .gz files and also prone to corruption. This can be solved by decompressing the fastq.gz files on the fly using a pipe (actually a process substitution because is uses brackets) with the zcat command into the -i und -j option s that are the file handles for the paired end reads `<(zcat 2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz)`. The advantage of this piping is that in the process substitution we can control the number of reads fed to Kaiju by adding an internal pipe via `head -n #reads*4` as head only hands down the defined number of lines and each read in our libraries comes on 4 lines.
+_NOTE_ Kaiju only accepts fastq files that are uncompressed, but uncompressed read files are 3x as big as the .gz files and also prone to corruption. This can be solved by decompressing the fastq.gz files on the fly using a pipe (actually a process substitution because is uses brackets) with the zcat command into the -i und -j options that are the file handles for the paired end reads `<(zcat 2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz)`. The advantage of this piping is that in the process substitution, we can control the number of reads fed to Kaiju by adding an internal pipe via `head -n #reads*4` as head only hands down the defined number of lines and each read in our libraries comes on 4 lines.
 
 Log into **bigmem-2** (database is installed only there)
 

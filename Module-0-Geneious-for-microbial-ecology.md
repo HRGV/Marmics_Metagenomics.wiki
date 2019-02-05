@@ -4,9 +4,9 @@
 2) Click Edit Databases
 3) Create new database with the +Add button
 
-Database name: rRNA_typestrains/prokaryotic_16S_ribosomal_RNA
-Display name: 16S_Type_strains
-Description: 16S_Type_strains
+Database name: rRNA_typestrains/prokaryotic_16S_ribosomal_RNA\
+Display name: 16S_Type_strains\
+Description: 16S_Type_strains\
 tick type - nucleotide
 
 ## Install plugins for alignments and trees

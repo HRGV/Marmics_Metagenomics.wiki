@@ -175,7 +175,7 @@ Example how chosen bin can look:
 ![](https://github.com/rbcan/binning/blob/master/bin_choice.png)
 
 Further options included in gbtools wiki to improve binning\
-**Use PhylaAmphora to assign marker genes**
+**Use PhylaAmphora to assign marker genes**\
 **extract 16S rRNA info**
 
 # Check the quality of your genome-bins

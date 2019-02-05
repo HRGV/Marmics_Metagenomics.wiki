@@ -174,7 +174,7 @@ for bin selection run the following command and select bin by manual clicking ar
 Example how chosen bin can look:
 ![](https://github.com/rbcan/binning/blob/master/bin_choice.png)
 
-Further options included in gbtools wiki to improve binning
+Further options included in gbtools wiki to improve binning\
 **Use PhylaAmphora to assign marker genes**
 **extract 16S rRNA info**
 

@@ -64,25 +64,25 @@ To be able to trim, we need a reference file for the adapters - the `adapters.fa
 
     bbduk.sh ref=adapters.fa interleaved=t ktrim=l mink=11 hdist=1 in=./${lib}_all_R1.fq.gz in2=./${lib}_all_R2.fq.gz out=${lib}_all_fr_ktriml.fq.gz overwrite=t reads=$readlimit threads=$threads
 
-ref= defines the adapter reference file  
-interleaved=t tells bbXXX tools that the read files are processed as paired end files that are in interleaved format.  
-ktrim=l sets the trimming to the left side of the read  
-mink=11 sets the minimal size of kmers to search with at the edge of reads  
-in= and in2= define the read files for read1 and read2  
-out= sets the output file for the trimmed reads, we use one output, this will be in interleaved format  
-overwrite=t allows BBXXX tools to overwrite files when already present _USE WITH CAUTION_
-reads= sets the number of reads to be processed. This is for read pairs, so setting it to 10000 will make it process 10000 reads from read1 and from read2.  
-threads= defines the number of CPUs that are used
+`ref =` defines the adapter reference file  
+`interleaved=t` tells bbXXX tools that the read files are processed as paired end files that are in interleaved format.  
+`ktrim=l` sets the trimming to the left side of the read  
+`mink=11` sets the minimal size of kmers to search with at the edge of reads  
+`in=` and `in2=` define the read files for read1 and read2  
+`out=` sets the output file for the trimmed reads, we use one output, this will be in interleaved format  
+`overwrite=t` allows BBXXX tools to overwrite files when already present _USE WITH CAUTION_
+`reads=` sets the number of reads to be processed. This is for read pairs, so setting it to 10000 will make it process 10000 reads from read1 and from read2.  
+`threads=` defines the number of CPUs that are used
 
 In the second adapter trimming run, we can also get the quality trimming done, here to a minimal phred quality of 2 and we also set a minimal length of 50
 
     bbduk.sh ref=/opt/extern/bremen/symbiosis/tools_HGV/adapters.fa interleaved=t ktrim=r trimq=2 qtrim=rl minlength=50 mink=11 hdist=1 in=${lib}_all_fr_ktriml.fq.gz out=${lib}_all_fr_ktrimlr_q2.fq.gz overwrite=t threads=$threads
 
-ktrim=r sets the adapter trimming to the right end
-trimq=2 sets a minimal quality of 2 for the quality based trimming
-qtrim=rl sets the quality trimming to be performed from both sides of the read
-minlength=50  set the minimal length of reads to keep to 50bp  
-hdist=1 sets the hamming distance to 1
+`ktrim=r` sets the adapter trimming to the right end
+`trimq=2` sets a minimal quality of 2 for the quality based trimming
+`qtrim=rl` sets the quality trimming to be performed from both sides of the read
+`minlength=50`  set the minimal length of reads to keep to 50bp  
+`hdist=1` sets the hamming distance to 1
 
 
 
@@ -95,12 +95,12 @@ It comes in handy to define the output folder that is defined with -o with a var
     as=${lib}_SP310 #rename for your assembly name of choice
     spades.py -k 21,33,55,77 -o $as --12 ./${lib}_all_fr_ktrimlr_q2.fq.gz -t 10 -m 256 --phred-offset 33  
 
--k defines the k-mers to use, you have to provide a list separated with commas  
--o sets the output directory
---12 sets the paired end reads that come as a interleaved file  
--t sets the threads, we use 10  
--m sets the Gigabytes of RAM to use, 256 is a safe setting for several of you sharing a single server  
---phred-offset sets the quality score encoding to the Sanger typical encoding
+`-k` defines the k-mers to use, you have to provide a list separated with commas  
+`-o` sets the output directory
+`--12` sets the paired end reads that come as a interleaved file  
+`-t` sets the threads, we use 10  
+`-m` sets the Gigabytes of RAM to use, 256 is a safe setting for several of you sharing a single server  
+`--phred-offset` sets the quality score encoding to the Sanger typical encoding
 
 
 

@@ -65,14 +65,14 @@ To be able to trim, we need a reference file for the adapters - the `adapters.fa
     bbduk.sh ref=adapters.fa interleaved=t ktrim=l mink=11 hdist=1 in=./${lib}_all_R1.fq.gz in2=./${lib}_all_R2.fq.gz out=${lib}_all_fr_ktriml.fq.gz overwrite=t reads=$readlimit threads=$threads
 
 `ref =` defines the adapter reference file  \
-`interleaved=t` tells bbXXX tools that the read files are processed as paired end files that are in interleaved format.\  
+`interleaved=t` tells bbXXX tools that the read files are processed as paired end files that are in interleaved format. \
 `ktrim=l` sets the trimming to the left side of the read \ 
 `mink=11` sets the minimal size of kmers to search with at the edge of reads \ 
 `in=` and `in2=` define the read files for read1 and read2  \
-`out=` sets the output file for the trimmed reads, we use one output, this will be in interleaved format\  
-`overwrite=t` allows BBXXX tools to overwrite files when already present _USE WITH CAUTION_\
+`out=` sets the output file for the trimmed reads, we use one output, this will be in interleaved format \  
+`overwrite=t` allows BBXXX tools to overwrite files when already present _USE WITH CAUTION_ \
 `reads=` sets the number of reads to be processed. This is for read pairs, so setting it to 10000 will make it process 10000 reads from read1 and from read2.  \
-`threads=` defines the number of CPUs that are used\
+`threads=` defines the number of CPUs that are used \
 
 In the second adapter trimming run, we can also get the quality trimming done, here to a minimal phred quality of 2 and we also set a minimal length of 50
 

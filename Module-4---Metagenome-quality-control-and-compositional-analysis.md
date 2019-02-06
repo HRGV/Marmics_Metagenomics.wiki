@@ -16,7 +16,7 @@ Log into **bigmem-2** (database is installed only there)
 A final command set to run Kaiju on 100k test reads would be
 
 
-    kaiju -f /scratch/databases/KaijuDB/kaiju_db_nr.fmi -t /scratch/databases/KaijuDB/nodes.dmp -i <(zcat     2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz | head -n 400000) -j <(zcat 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz | head -n 400000) -a greedy -e 5 -o 2425_A.100k.kaiju.out.txt
+    kaiju -f /scratch/databases/KaijuDB/kaiju_db_nr_euk.fmi -t /scratch/databases/KaijuDB/nodes.dmp -i <(zcat 2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz | head -n 400000) -j <(zcat 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz | head -n 400000) -a greedy -e 5 -o 2425_A.100k.kaiju.out.txt
 
 `-f` sets the database file  \
 `-t` sets the taxonomy tree database  \

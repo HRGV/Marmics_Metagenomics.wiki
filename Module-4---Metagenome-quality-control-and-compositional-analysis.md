@@ -18,9 +18,9 @@ A final command set to run Kaiju on 100k test reads would be
 
     kaiju -f /scratch/ransorge/kaijuDB/kaiju_db_nr.fmi -t /scratch/ransorge/kaijuDB/nodes.dmp -i <(zcat     2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz | head -n 400000) -j <(zcat 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz | head -n 400000) -a greedy -e 5 -o 2425_A.100k.kaiju.out.txt
 
--f sets the database file  
--t sets the taxonomy tree database  
--i and -j take the read1 and read2 files, we pipe into them  
+`-f` sets the database file  \
+`-t` sets the taxonomy tree database  \
+`-i` and `-j` take the read1 and read2 files, we pipe into them  \
 -a sets the run mode, greedy is the more specific one  
 -e sets the mismatches that are allowed, 5 is a good recommendation.  
 -o sets the output file  
@@ -47,11 +47,10 @@ phyloFlash is called with
       phyloFlash.pl -lib 2425_A -read1 2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz -read2 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz -CPUs 10 -readlength 150
 
 
--lib defines the library name, this is used for all output files  
--read1 and -read2 define the paired end reads, they can be .gzipped  
--CPUs sets the number of CPUs to 10, this is important as we are sharing a big machine and do not want to be greedy  
--readlength sets the readlength of the library  
--skip_emirge skips the emirge module because it simply is not installed on the servers we are working on  
+`-lib` defines the library name, this is used for all output files  \
+`-read1` and `-read2` define the paired end reads, they can be .gzipped  \
+`-CPUs` sets the number of CPUs to 10, this is important as we are sharing a big machine and do not want to be greedy  \
+`-readlength` sets the readlength of the library  
 
 the results are summarized in a file called LIBRARY.phyloFlash 
 we can display them with 

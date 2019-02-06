@@ -8,14 +8,14 @@ We want the databases directory available on all servers, so we need to sync the
 ## create soft links to files
 A softlink is very helpful to avoid having the same data copied all over the file system. You can e.g. link all read files in the raw_files into the current directory with 
 
-     ln -s ../raw_files/*.gz .
+     ln -s ../metagenomic_reads_2019/*.gz .
 
 ## append additions to your $PATH variable to your commandline configuration
 Your command prompt and environment is largely defined in a file `~/.bashrc` 
 We have quite a few paths that you want to add to conveniently run software tools. The necessary paths are in file 
 `/bioinf/transfer/Marmics_SPMG2019/data/lecture_3_linux/addtobashrc.txt`
 
-     cat /bioinf/transfer/Marmics_SPMG2018/lecture_3_linux/addtobashrc.txt >> ~/.bashrc
+     cat /bioinf/transfer/Marmics_SPMG2019/lecture_3_linux/addtobashrc.txt >> ~/.bashrc
 
 adds this information to your `.bashrc`
 
@@ -24,7 +24,7 @@ adds this information to your `.bashrc`
 loads the new `.bashrc`
 
 You can then test the setting using e.g.
-     env
+     env \
      echo $PATH
 
 ## make a folder and its contents accessible for everyone

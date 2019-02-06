@@ -25,7 +25,7 @@ loads the new `.bashrc`
 
 You can then test the setting using e.g. \
 ```
-     env \
+     env 
      echo $PATH
 ```
 

@@ -13,6 +13,7 @@ _NOTE_ Kaiju only accepts fastq files that are uncompressed, but uncompressed re
 
 Log into **bigmem-2** (database is installed only there)
 
+_HINT_ Replace the library name in the example command with the actual library name of your data.
 A final command set to run Kaiju on 100k test reads would be
 
 

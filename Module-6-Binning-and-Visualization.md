@@ -18,7 +18,7 @@ Visualization of your assembly helps you to understand how complex your communit
 
 ## 1. Coverage-GC plot
 
-To visualize our assembly in a coverage-GC plot, we will use [gblite](https://kbseah.github.io/gbtlite/).
+To visualize our assembly in a coverage-GC plot, we will use [gbtlite](https://kbseah.github.io/gbtlite/).
 
 --> you need the coverage statistics file that you have produced `909_A.covstats.txt`
 

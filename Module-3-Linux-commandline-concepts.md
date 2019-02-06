@@ -24,8 +24,10 @@ adds this information to your `.bashrc`
 loads the new `.bashrc`
 
 You can then test the setting using e.g. \
+```
      env \
      echo $PATH
+```
 
 ## make a folder and its contents accessible for everyone
 to change the permissions on a given folder you can always

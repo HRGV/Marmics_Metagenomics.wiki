@@ -16,25 +16,25 @@ Log into **bigmem-2** (database is installed only there)
 A final command set to run Kaiju on 100k test reads would be
 
 
-    kaiju -f /scratch/ransorge/kaijuDB/kaiju_db_nr.fmi -t /scratch/ransorge/kaijuDB/nodes.dmp -i <(zcat     2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz | head -n 400000) -j <(zcat 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz | head -n 400000) -a greedy -e 5 -o 2425_A.100k.kaiju.out.txt
+    kaiju -f /scratch/databases/KaijuDB/kaiju_db_nr.fmi -t /scratch/databases/KaijuDB/nodes.dmp -i <(zcat     2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz | head -n 400000) -j <(zcat 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz | head -n 400000) -a greedy -e 5 -o 2425_A.100k.kaiju.out.txt
 
 `-f` sets the database file  \
 `-t` sets the taxonomy tree database  \
 `-i` and `-j` take the read1 and read2 files, we pipe into them  \
--a sets the run mode, greedy is the more specific one  
--e sets the mismatches that are allowed, 5 is a good recommendation.  
--o sets the output file  
+`-a` sets the run mode, greedy is the more specific one  \
+`-e` sets the mismatches that are allowed, 5 is a good recommendation  \
+`-o` sets the output file  
 
 To analyze the taxonomic classification on a genus level, reporting all genera that are more than 0.1% abundant you need to run
 
-    kaijuReport -n /scratch/ransorge/kaijuDB/names.dmp -t /scratch/ransorge/kaijuDB/nodes.dmp -i 2425_A.100k.kaiju.out.txt -o 2425_A.100k.kaiju.summary.txt -r genus -m .1
+    kaijuReport -n /scratch/databases/KaijuDB/names.dmp -t /scratch/databases/KaijuDB/nodes.dmp -i 2425_A.100k.kaiju.out.txt -o 2425_A.100k.kaiju.summary.txt -r genus -m .1
 
--n sets the taxonomic names database  
--t sets the taxonomy tree database  
--i sets the Kaiju output file to analyze  
--o sets the classification output file  
--r sets the taxonomic level, we use genus here, could be species to phylum  
--m sets a cutoff of minimum % a taxon has to reach in the dataset to be reported, we use 0.1%  
+`-n` sets the taxonomic names database  \
+`-t` sets the taxonomy tree database  \
+`-i` sets the Kaiju output file to analyze  \
+`-o` sets the classification output file  \
+`-r` sets the taxonomic level, we use genus here, could be species to phylum  \
+`-m` sets a cutoff of minimum % a taxon has to reach in the dataset to be reported, we use 0.1%  
 
 _Please do not run Kaiju with more than 1 million reads as this will not finish within our practical._
 

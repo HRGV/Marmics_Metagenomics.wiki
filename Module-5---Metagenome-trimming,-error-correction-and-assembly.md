@@ -62,7 +62,7 @@ To be able to trim, we need a reference file for the adapters - the `adapters.fa
 
 **We only use a subset of the reads for the test runs. We do this by using the reads switch with the `$readlimit`**
 
-    bbduk.sh ref=adapters.fa interleaved=t ktrim=l mink=11 hdist=1 in=./${lib}_all_R1.fq.gz in2=./${lib}_all_R2.fq.gz out=${lib}_all_fr_ktriml.fq.gz overwrite=t reads=$readlimit threads=$threads
+    bbduk.sh ref=phix-and-truseq.fa interleaved=t ktrim=l mink=11 hdist=1 in=./${lib}_all_R1.fq.gz in2=./${lib}_all_R2.fq.gz out=${lib}_all_fr_ktriml.fq.gz overwrite=t reads=$readlimit threads=$threads
 
 `ref =` defines the adapter reference file  \
 `interleaved=t` tells bbXXX tools that the read files are processed as paired end files that are in interleaved format. \
@@ -76,7 +76,7 @@ To be able to trim, we need a reference file for the adapters - the `adapters.fa
 
 In the second adapter trimming run, we can also get the quality trimming done, here to a minimal phred quality of 2 and we also set a minimal length of 50
 
-    bbduk.sh ref=/opt/extern/bremen/symbiosis/tools_HGV/adapters.fa interleaved=t ktrim=r trimq=2 qtrim=rl minlength=50 mink=11 hdist=1 in=${lib}_all_fr_ktriml.fq.gz out=${lib}_all_fr_ktrimlr_q2.fq.gz overwrite=t threads=$threads
+    bbduk.sh ref=phix-and-truseq.fa interleaved=t ktrim=r trimq=2 qtrim=rl minlength=50 mink=11 hdist=1 in=${lib}_all_fr_ktriml.fq.gz out=${lib}_all_fr_ktrimlr_q2.fq.gz overwrite=t threads=$threads
 
 `ktrim=r` sets the adapter trimming to the right end \
 `trimq=2` sets a minimal quality of 2 for the quality based trimming \

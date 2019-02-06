@@ -23,7 +23,7 @@ adds this information to your `.bashrc`
 
 loads the new `.bashrc`
 
-You can then test the setting using e.g.
+You can then test the setting using e.g. \
      env \
      echo $PATH
 

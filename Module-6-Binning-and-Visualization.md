@@ -7,7 +7,7 @@ and add the following lines:
 
 `export LD_LIBRARY_PATH=/bioinf/software/qt/5.9/gcc_64/lib:$LD_LIBRARY_PATH`
 
-`export PATH=/bioinf/transfer/Marmics_SPMG2019/software/metabat/:$PATH`
+`export PATH=/bioinf/transfer/Marmics_SPMG2019/software/metabat:$PATH`
 
 # Assembly visualization
 During the assembly session, we have produced a mapping file with all reads aligned to our assembly. We also have created a file that contains our coverage statistics.

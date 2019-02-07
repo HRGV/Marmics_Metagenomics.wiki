@@ -45,15 +45,27 @@ For detailed instructions how to install and run phyloFlash, refer to their [[re
 
 phyloFlash is called with
 
-      phyloFlash.pl -lib 2425_A -read1 2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz -read2 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz -CPUs 10 -readlength 150
+      phyloFlash.pl -lib 2425_A -read1 2425_A_run375_CTCACCAA_S5_L006_R1_001_f.fastq.gz -read2 2425_A_run375_CTCACCAA_S5_L006_R2_001_f.fastq.gz -CPUs 10 -readlength 150 -almosteverything
 
 
 `-lib` defines the library name, this is used for all output files  \
 `-read1` and `-read2` define the paired end reads, they can be .gzipped  \
 `-CPUs` sets the number of CPUs to 10, this is important as we are sharing a big machine and do not want to be greedy  \
 `-readlength` sets the readlength of the library  
+`-almosteverything` sets the recommended options: run SPAdes (skip EMIRGE) and produce all optional outputs 
 
-the results are summarized in a file called LIBRARY.phyloFlash 
-we can display them with 
+the results are summarized in a file called LIBRARY.phyloFlash.html that is a html web page.
+We can display the webpage with any web browser e.g. firefox
 
-     less 2425_A_100k.phyloFlash
+     firefox 2425_A.phyloFlash.html
+
+## Multisample comparison with phyloFlash
+If you have several phyloFlash runs and you want to compare them, you can use **phyloFlash_compare.pl**
+collect all zipped phyloFlash result files you want to compare in a single folder and execute
+
+      phyloFlash_compare.pl --allzip --task barplot --displaytaxa 10 --level 2 --out pF_compare_t10_l2
+
+`--allzip` sets the analysis to all zipped phyloFlash output files found in the folder  \
+`--task barplot` provides a barplot style graph of the taxa and their abundances  \
+`--displaytaxa` sets the number of taxa to be displayed, in this case to 10, all other with be lumped in _other_  \
+`--level` sets the taxonomic analysis level, 2 would be phylum level \

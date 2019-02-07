@@ -61,7 +61,7 @@ We can display the webpage with any web browser e.g. firefox
 
 ## Multisample comparison with phyloFlash
 If you have several phyloFlash runs and you want to compare them, you can use **phyloFlash_compare.pl**
-collect all zipped phyloFlash result files you want to compare in a single folder and execute
+As a first step, collect all zipped phyloFlash result files you want to compare in a single folder and execute
 
       phyloFlash_compare.pl --allzip --task barplot --displaytaxa 10 --level 2 --out pF_compare_t10_l2
 
@@ -69,3 +69,42 @@ collect all zipped phyloFlash result files you want to compare in a single folde
 `--task barplot` provides a barplot style graph of the taxa and their abundances  \
 `--displaytaxa` sets the number of taxa to be displayed, in this case to 10, all other with be lumped in _other_  \
 `--level` sets the taxonomic analysis level, 2 would be phylum level \
+
+## Phylogeny based comparison using phyloFlash assembled SSUs
+If you want to assess the phylogenetic diversity contained in the datasets another way complementing the barplots based on the hit counts is a collective phylogenetic tree of the assembled SSU sequences and their reference sequences.
+For this, you need to collect all SSU assemblies, collect the references, deduplicate the references, align the sequences and generate a tree. A quick workflow for this based on the easy to install or already available tools uses vsearch, mafft and fasttree to generate this tree in nwk format that can be explored e.g. with itol. 
+This workflow assumes that you have already collected all zipped phyloFlash result files you want to compare in a single folder.
+
+Let's extract all the spades assemblies of the SSU genes from the phyloFlash zips
+
+      for i in *tar.gz; do  tar -xf $i ${i%phy*}spades_rRNAs.final.fasta; done
+
+as well as the hits in the SILVA database
+
+      for i in *tar.gz; do  tar -xf $i ${i%phy*}all.dbhits.NR97.fa; done
+
+and collect the spades assemblies of the SSU genes in a single multifasta
+
+      cat * spades_rRNAs.final.fasta > pf_collection.fasta
+
+and collect the database hits of the assemblies of the SSU genes in a second separate multifasta
+
+      cat * all.dbhits.NR97.fa > pf_collection_dbhits.fasta
+
+The database hits will be redundant, so let's cluster them at approximately species level and only keep one per species level clade
+
+      vsearch --cluster_smallmem pf_collection_dbits.fasta --usersort --id 0.98 --centroids pf_collection_dbits.NR98.fasta --notrunclabels
+
+Now we can collect the non-redundant reference hits and the spades assembled SSUs
+
+      cat pf_collection_dbits.NR98.fasta pf_collection.fasta > pf_collection_dbhits_and_spades.fasta
+
+We have to align the sequences, mafft should do the trick quite well. Assuming that you have <100 sequences to compare, mafft-xinsi that considers the secondary structure of the SSU likely would be the best choice, just replace mafft with mafft-xinsi in the command and output label...
+
+      mafft --adjustdirection --thread -1 pf_collection_dbhits_and_spades.fasta > pf_collection_dbhits_and_spades_mafft.fasta
+
+Now we need a tree - fasttree will provide a quick and reasonably good tree to assess the diversity
+
+      fasttree -nt -gtr -quote pf_collection_dbhits_and_spades_mafft.fasta > pf_collection_dbhits_and_spades_mafft_fasttree.nwk
+
+You can now upload the tree to [itol](https://itol.embl.de/) and start exploring 

@@ -2,7 +2,7 @@
 
 __REMEMBER__ The read files are the big files that start with your libraries name and end in fastq.gz
 
-You find the files in `/bioinf/transfer/Marmics_SPMG2019/metagenomic_reads_2019`.
+You find the files in `/bioinf/transfer/Marmics_SPMG2019/metagenomic_reads`.
 
 ## Create a script file
 The aim of this exercise is to write script that contains your read cleanup and assembly pipepline. To start, we need to create a script file, e.g. with

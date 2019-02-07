@@ -60,7 +60,7 @@ We can display the webpage with any web browser e.g. firefox
      firefox 2425_A.phyloFlash.html
 
 ## Multisample comparison with phyloFlash
-If you have several phyloFlash runs and you want to compare them, you can use **phyloFlash_compare.pl**
+If you have several phyloFlash runs and you want to compare them, you can use **phyloFlash_compare.pl**. This assumes that you have a  working R installation and the following R packages installed: “optparse”, “ggplot2”, “reshape2”, “ggdendro”, “gtable”, “plyr”, “RColorBrewer”, “methods”, “grid”.
 As a first step, collect all zipped phyloFlash result files you want to compare in a single folder and execute
 
       phyloFlash_compare.pl --allzip --task barplot --displaytaxa 10 --level 2 --out pF_compare_t10_l2
@@ -71,7 +71,7 @@ As a first step, collect all zipped phyloFlash result files you want to compare 
 `--level` sets the taxonomic analysis level, 2 would be phylum level \
 
 ## Phylogeny based comparison using phyloFlash assembled SSUs
-If you want to assess the phylogenetic diversity contained in the datasets another way complementing the barplots based on the hit counts is a collective phylogenetic tree of the assembled SSU sequences and their reference sequences.
+Another way to complement the barplots based on the hit counts is to generate a collective phylogenetic tree of the assembled SSU sequences and their reference sequences. This aproach does not need R and might be easier to implement.
 For this, you need to collect all SSU assemblies, collect the references, deduplicate the references, align the sequences and generate a tree. A quick workflow for this based on the easy to install or already available tools uses vsearch, mafft and fasttree to generate this tree in nwk format that can be explored e.g. with itol. 
 This workflow assumes that you have already collected all zipped phyloFlash result files you want to compare in a single folder.
 

@@ -60,7 +60,7 @@ We can display the webpage with any web browser e.g. firefox
      firefox 2425_A.phyloFlash.html
 
 ## Multisample comparison with phyloFlash
-If you have several phyloFlash runs and you want to compare them, you can use **phyloFlash_compare.pl**. This assumes that you have a  working R installation and the following R packages installed: “optparse”, “ggplot2”, “reshape2”, “ggdendro”, “gtable”, “plyr”, “RColorBrewer”, “methods”, “grid”.
+If you have several phyloFlash runs and you want to compare them, you can use **phyloFlash_compare.pl**. This assumes that you have a  working R installation and the following R packages installed: “optparse”, “ggplot2”, “reshape2”, “ggdendro”, “gtable”, “plyr”, “RColorBrewer”, “methods”, “grid”. Details on the process can be found in the [phyloFlash Utilities Manual](https://hrgv.github.io/phyloFlash/utilities.html).
 As a first step, collect all zipped phyloFlash result files you want to compare in a single folder and execute
 
       phyloFlash_compare.pl --allzip --task barplot --displaytaxa 10 --level 2 --out pF_compare_t10_l2

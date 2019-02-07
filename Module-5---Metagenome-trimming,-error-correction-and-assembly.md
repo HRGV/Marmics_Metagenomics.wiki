@@ -62,7 +62,7 @@ To be able to trim, we need a reference file for the adapters - the `adapters.fa
 
 **We only use a subset of the reads for the test runs. We do this by using the reads switch with the `$readlimit`**
 
-    bbduk.sh ref=phix-and-truseq.fa interleaved=t ktrim=l mink=11 hdist=1 in=./${lib}PUT_YOUR_FILENAME_WITHOUT_THE_LIBRARY_NAME_HERE in2=./${lib}PUT_YOUR_FILENAME_WITHOUT_THE_LIBRARY_NAME_HERE.gzout=${lib}_all_fr_ktriml.fq.gz overwrite=t reads=$readlimit threads=$threads
+    bbduk.sh ref=phix-and-truseq.fa interleaved=t ktrim=l mink=11 hdist=1 in=./${lib}PUT_YOUR_FORWARD READS_FILENAME_WITHOUT_THE_LIBRARY_NAME_HERE in2=./${lib}PUT_YOUR_REVERSE_READS_FILENAME_WITHOUT_THE_LIBRARY_NAME_HERE out=${lib}_all_fr_ktriml.fq.gz overwrite=t reads=$readlimit threads=$threads
 
 `ref =` defines the adapter reference file  \
 `interleaved=t` tells BBXXX tools that the read files are processed as paired end files that are in interleaved format \

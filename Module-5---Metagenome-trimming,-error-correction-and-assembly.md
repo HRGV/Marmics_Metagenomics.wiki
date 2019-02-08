@@ -116,7 +116,7 @@ You can now plot the k-mer histogram file on a log/log plot and analyze it, e.g.
 
 Then you can remove all reads with k-mer counts below a defined cutoff that you can define with `highbindepth`.
 
-    bbnorm.sh -Xmx64g in=../trimmed/${lib}_all_fr_ktrimlr_q2.fq.gz lowbindepth=10 highbindepth=25 outhigh=${lib}_all_fr_ktrimlr_q2_k31higher25.fq.gz passes=1 threads=24 overwrite=t
+    bbnorm.sh -Xmx64g in=./${lib}_all_fr_ktrimlr_q2.fq.gz lowbindepth=10 highbindepth=25 outhigh=${lib}_all_fr_ktrimlr_q2_k31higher25.fq.gz passes=1 threads=24 overwrite=t
 
 
 

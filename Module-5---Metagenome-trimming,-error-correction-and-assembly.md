@@ -110,7 +110,7 @@ It comes in handy to define the output folder that is defined with -o with a var
 This module is optional and could be run before the assembly to filter reads we do not want to assemble - e.g. the host.
 First, we need to generate a k-mer spectrum. This can be done with BBNorm. 
 
-    bbnorm.sh in=${lib}_all_R1.fq.gz in2=${lib}_all_R2.fq.gz  hist=${lib}_all_khist.txt peaks=${lib}_all_khist_peaks.txt threads=12 passes=1;
+    bbnorm.sh -Xmx64g in=${lib}_all_R1.fq.gz in2=${lib}_all_R2.fq.gz  hist=${lib}_all_khist.txt peaks=${lib}_all_khist_peaks.txt threads=12 passes=1;
 
 You can now plot the k-mer histogram file on a log/log plot and analyze it, e.g. using R or Calc or Excel. Compare this to the peaks analysis performed by BBDuk.
 

@@ -110,13 +110,13 @@ It comes in handy to define the output folder that is defined with -o with a var
 This module is optional and could be run before the assembly to filter reads we do not want to assemble - e.g. the host.
 First, we need to generate a k-mer spectrum. This can be done with BBNorm. 
 
-    bbnorm.sh -Xmx64g in=${lib}_all_R1.fq.gz in2=${lib}_all_R2.fq.gz  hist=${lib}_all_khist.txt peaks=${lib}_all_khist_peaks.txt threads=12 passes=1;
+    bbnorm.sh -Xmx64g in=${lib}_all_R1.fq.gz in2=${lib}_all_R2.fq.gz  hist=${lib}_all_khist.txt peaks=${lib}_all_khist_peaks.txt threads=12 passes=1
 
 You can now plot the k-mer histogram file on a log/log plot and analyze it, e.g. using R or Calc or Excel. Compare this to the peaks analysis performed by BBDuk.
 
 Then you can remove all reads with k-mer counts below a defined cutoff that you can define with `highbindepth`.
 
-    bbnorm.sh -Xmx64g in=../trimmed/${lib}_all_fr_ktrimlr_q2.fq.gz lowbindepth=10 highbindepth=25 outhigh=${lib}_all_fr_ktrimlr_q2_k31higher25.fq.gz passes=1 threads=24 overwrite=t;
+    bbnorm.sh -Xmx64g in=../trimmed/${lib}_all_fr_ktrimlr_q2.fq.gz lowbindepth=10 highbindepth=25 outhigh=${lib}_all_fr_ktrimlr_q2_k31higher25.fq.gz passes=1 threads=24 overwrite=t
 
 
 

@@ -68,6 +68,7 @@ To be able to trim, we need a reference file for the adapters - the `adapters.fa
 `interleaved=t` tells BBXXX tools that the read files are processed as paired end files that are in interleaved format \
 `ktrim=l` sets the trimming to the left side of the read \
 `mink=11` sets the minimal size of kmers to search with at the edge of reads \
+`hdist=1` allows one mismatch \
 `in=` and `in2=` define the read files for read1 and read2  \
 `out=` sets the output file for the trimmed reads, we use one output, this will be in interleaved format \
 `overwrite=t` allows BBXXX tools to overwrite files when already present _USE WITH CAUTION_ \

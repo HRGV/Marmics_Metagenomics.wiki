@@ -9,6 +9,17 @@ and add the following lines:
 
 `export PATH=/bioinf/transfer/Marmics_SPMG2019/software/metabat:$PATH`
 
+Write out the file (Ctrl+X) and then do
+
+`source ~/.bashrc` 
+
+to be able to use the new software paths
+
+test with the software to make sure it runs
+
+`metabat2` 
+
+
 # Assembly visualization
 During the assembly session, we have produced a mapping file with all reads aligned to our assembly. We also have created a file that contains our coverage statistics.
 

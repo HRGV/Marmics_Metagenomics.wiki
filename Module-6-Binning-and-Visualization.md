@@ -24,7 +24,7 @@ To visualize our assembly in a coverage-GC plot, we will use [gbtlite](https://k
 
 You can directly load the file generated, but for optimal use, please edit the file and remove the `#` in the top line in front of ID. For this, you can use `sed`: `sed 's/#//' YOUR_COVSTATSFILE_HERE.txt > COVSTATS_fixed.txt`. This will allow gbtlite to show the contig IDs.
 
-## 2. OPTIONAL Contig connectivity
+## 2. Contig connectivity
 
 On the linux-desktop, start Bandage from terminal with 
 

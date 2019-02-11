@@ -90,6 +90,8 @@ To run the binning tool, using the depth file `909_A.depth.txt` that you have cr
 
 `-v` verbose mode
 
+`--unbinned` put everything that could not be binned into one file
+
 
 **3. extract contig names from created bin for visualization with gbtools**
 

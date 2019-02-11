@@ -13,9 +13,9 @@ Write out the file (Ctrl+X) and then do
 
 `source ~/.bashrc` 
 
-to be able to use the new software paths
+to be able to use the new software paths.
 
-test with the software to make sure it runs
+Test with the software to make sure it runs:
 
 `metabat2` 
 

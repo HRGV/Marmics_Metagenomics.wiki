@@ -22,7 +22,7 @@ To visualize our assembly in a coverage-GC plot, we will use [gbtlite](https://k
 
 --> you need the coverage statistics file that you have produced `909_A.covstats.txt`
 
-You can directly load the file generated, but for optimal use, please edit the file and remove the `#` in the top line in front of ID. This will allow gbtlite to show the contig IDs
+You can directly load the file generated, but for optimal use, please edit the file and remove the `#` in the top line in front of ID. For this, you can use `sed`: `sed 's/#//' YOUR_COVSTATSFILE_HERE.txt > COVSTATS_fixed.txt`. This will allow gbtlite to show the contig IDs.
 
 ## 2. OPTIONAL Contig connectivity
 

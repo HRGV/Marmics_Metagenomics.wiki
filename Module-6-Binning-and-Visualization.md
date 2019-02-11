@@ -26,11 +26,7 @@ You can directly load the file generated, but for optimal use, please edit the f
 
 ## 2. OPTIONAL Contig connectivity
 
-Log into bigmem-1 or -2; like:
-
-`ssh bigmem-2`
-
-Start Bandage from terminal with 
+On the linux-desktop, start Bandage from terminal with 
 
 `Bandage`
 

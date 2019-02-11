@@ -6,7 +6,7 @@ edit your ~/.bashrc
 
 add the following PATH:
 
-`export PATH=/bioinf/transfer/Marmics_SPMG2018/software/kallisto:$PATH`
+`export PATH=/bioinf/transfer/Marmics_SPMG2019/software/kallisto:$PATH`
 
 
 # Annotate with RAST

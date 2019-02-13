@@ -1,12 +1,15 @@
 # Set up your environment
 
-edit your ~/.bashrc
+edit your `~/.bashrc`
 
 `nano ~/.bashrc`
 
 add the following PATH:
 
 `export PATH=/bioinf/transfer/Marmics_SPMG2019/software/kallisto:$PATH`
+
+To make it work, source the `~/.bashrc`:
+`source ~/.bashrc`
 
 
 # Annotate with RAST

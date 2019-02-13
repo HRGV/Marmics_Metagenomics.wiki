@@ -54,7 +54,7 @@ To be able to use the gene database with kallisto, you need to index it. That on
 ## get your reads
 The RNA-Seq reads are in `bioinf/transfer/Marmics_SPMG2019/transcriptomic_reads/Leptonemella/`. Please link the libraries you want to analyze into your folder using `ln -s`. As always you can simplify your link names...
 
-    ln -s /bioinf/transfer/Marmics_SPMG2018/transcriptomic_reads/Leptonemella/3421_B_run472_TCCAGTCG_S54_L005_R1_001.fastq.gz LA_3421_B_rna.fq.gz
+    ln -s /bioinf/transfer/Marmics_SPMG2019/transcriptomic_reads/Leptonemella/3421_B_run472_TCCAGTCG_S54_L005_R1_001.fastq.gz LA_3421_B_rna.fq.gz
 
 ## Call kallisto with the reference and the reads
 

@@ -11,7 +11,7 @@ lets run barrnap to find the rRNAs in the genome bins
 
      barrnap YOURFASTA.fasta 
 
-barrnap outputs a table of the genes predicted as a gff file. This output can be diverted into a file using >
+barrnap outputs a table of the genes predicted as a gff file. This output can be diverted into a file using `>`
 
      barrnap YOURFASTA.fasta > YOURFASTA.gff
 
@@ -24,7 +24,7 @@ If we use a for loop we can automatically do this for all the fasta files in the
 
 ## inspect headers to look at the coverages of all contigs
 SPAdes encodes both length and Coverage in the header of a scaffold
-e.g. >NODE_60803+_length_9320_cov_122.682
+e.g. `>NODE_60803+_length_9320_cov_122.682`
 
 you can get the headers of a fasta file with 
 
@@ -32,7 +32,7 @@ you can get the headers of a fasta file with
 
 To find out what the copy numbers of your rRNA operons are have many options. One way to get to this is to establish a baseline for the coverage of the larger parts of the genomes by using the information encoded in the headers. We can then compare those coverages to the coverages of the contigs with the rRNA operons
 
-So lets try this - we take the headers (cat YOURFILE.fasta | grep '>'), sort them by length (sort -t '_' -k4 -rh), take the longest 100 contigs (head -n 100), get the reported coverage (cut -d '_' -f6), cut the coverage to the number before the comma (sort can be a little stupid at times... cut -d '.' -f1) and sort those numbers to see the coverages of the longest 100 contigs (sort -n). 
+So lets try this - we take the headers (`cat YOURFILE.fasta | grep '>'`), sort them by length (`sort -t '_' -k4 -rh`), take the longest 100 contigs (`head -n 100`), get the reported coverage (`cut -d '_' -f6`), cut the coverage to the number before the comma (sort can be a little stupid at times... `cut -d '.' -f1`) and sort those numbers to see the coverages of the longest 100 contigs (`sort -n`). 
 If the coverages of the larger parts of the genome are in the same ballpark range as for the contig with the rRNAs, we could argue that we have a copy number of 1
 
       for n in *.fasta; do echo $n; cat $n | grep '>' | sort -t '_' -k4 -rh | head -n 100 | cut -d '_' -f6 | cut -d '.' -f1 | sort -n; done
@@ -48,7 +48,7 @@ _Aragorn_ is Arathorn's sun, but also a neat program to search for tRNAs
 
      aragorn YOURFASTA.fasta 
 
-If you want to know how many tRNAs are in a given fasta file, you could use line counting (wc -l) on all reported tRNA sequence headers (remember - grepping for the > gives you headers)
+If you want to know how many tRNAs are in a given fasta file, you could use line counting (`wc -l`) on all reported tRNA sequence headers (remember - grepping for the `>` gives you headers)
 
      aragorn -t -fon YOURFASTA.fasta | grep '>' | wc -l
 
@@ -83,10 +83,10 @@ _prodigal_ predicts coding sequences of a multifasta file and can e.g. write a g
 Explore the options you have with prodigal - how can you e.g. get the predicted peptides?
 
 # _OPTIONAL_ bedtools
-A powerful toolset to work with genomic annotations in gff format are the bedtools suite. They can read annotation files and the corresponding .fasta files and process them in various ways - <http://bedtools.readthedocs.io/en/latest/>
+A powerful toolset to work with genomic annotations in gff format are the bedtools suite. They can read annotation files and the corresponding `.fasta` files and process them in various ways - <http://bedtools.readthedocs.io/en/latest/>
 
 'bedtools nuc' profiles the nucleotides sequences that were annotated and e.g. calculates their length or GC content.
-'bedtools getfasta' can give you the fasta for e.g. the annotations in a .gff file
+'bedtools getfasta' can give you the fasta for e.g. the annotations in a `.gff` file
 
 ## How many protein coding sequences are in your genome bin?
 
@@ -100,7 +100,7 @@ use 'bedtools nuc' to calculate the GC for each gene (reported in column 11), so
 
      for n in *.fasta; do echo $n;bedtools nuc -fi $n -bed $n.gff | sort -k11 -n -r | head -n 10 >  ${n}_longest.gff; done
 
-Now to look a a function we would need the peptides - we got those from prodigal (using the -a option). A slight problem is that if we want to find certain genes in a list of peptides that are output by prodigal the peptide has a a header name that is derived from the gff annoation - NODE_X from ID=NODEcount_X, (X being the gene number on that contig or NODE). No worries - the ID=Nodecount_X is also written to the headers, so we can search and select the peptide fasta sequences that way. Lets first get the IDs of those genes we are interested in with a little cutting
+Now to look a a function we would need the peptides - we got those from prodigal (using the `-a` option). A slight problem is that if we want to find certain genes in a list of peptides that are output by prodigal the peptide has a a header name that is derived from the gff annoation - NODE_X from `ID=NODEcount_X`, (X being the gene number on that contig or NODE). No worries - the `ID=Nodecount_X` is also written to the headers, so we can search and select the peptide fasta sequences that way. Lets first get the IDs of those genes we are interested in with a little cutting
 
      for n in *longest*; do cat $n | cut -f9 | cut -d';' -f1 > ${n}.ID; done
 
@@ -108,7 +108,7 @@ then we can use this list of IDs to get a list of the fasta headers for the pept
 
      for n in *.ID; do grep -f $n ${n%_longest.gff.ID}.faa | cut -d ' ' -f1 | sed 's/>//' > $n.list; done
 
-we can then use the fasta headers to extract those genes with the simple faSomeRecords program that takes a list of fasta headers, but the headers must not contain the > sign - we removed this already, that is the sed 's/>//' command above. The call is simple:
+we can then use the fasta headers to extract those genes with the simple faSomeRecords program that takes a list of fasta headers, but the headers must not contain the `>` sign - we removed this already, that is the `sed 's/>//'` command above. The call is simple:
 
      faSomeRecords MULTIFASTA.fa list.txt MULTIFASTA_of_list.fa
 

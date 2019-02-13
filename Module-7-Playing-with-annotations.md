@@ -129,4 +129,4 @@ We are using a regular expression to have sed remove the + after the node and ev
 
 please copy your fixed file that is ready for Prokka to the [...]/annotations/ folder
 
-Please make sure that the name of the bin indicates 1) Thisoymbion 2)the species of host 3) the library it came from and 4)the type of binning! E.g. TS_Lvic_1094B_bandage.fasta
+Please make sure that the name of the bin indicates 1) Thiosymbion 2)the species of host 3) the library it came from and 4)the type of binning! E.g. TS_Lvic_1094B_bandage.fasta

@@ -12,8 +12,7 @@ To make it work, source the `~/.bashrc`:
 `source ~/.bashrc`
 
 
-# Annotate with RAST
-That's too easy (and we did it already for you...)
+# If you have annotated with RAST
 
 ## Download the annotated genome as a genbank file
 In the job details of a RAST annotated genome you can download a Genbank formatted file
@@ -38,6 +37,9 @@ The RAST annotations have an annoying structure, you can fix the headers with a 
     sed 's/fig/XYZ/' YOUR_GENOME_CDS.fasta > YOUR_GENOME_CDS_fixed.fasta
 
 Replace the XYZ with a shortcut for your symbiont - e.g. LVs for Leptonemella vicina symbiont
+
+# If you have annotated with prokka
+use the .ffn file in the annotation folder
 
 # Call expression with kallisto
 [Kallisto](https://pachterlab.github.io/kallisto/) will quantify the transcription for the genes in the database using the total-RNA-Seq reads we generated. Kallisto is superfast, anything you do from now on can be run on a 5-year old Laptop...

@@ -22,17 +22,17 @@ To be able to quantify expression we need a gene database - a fasta file with al
 
     genbank_to_fasta.py -i YOUR_GENOME.gbk --out YOUR_GENOME_CDS.fasta -s nt -f CDS -q gene,product
 
--i gives your .gbk file
---out your output file
--s sequence type nt - nucleotide
--f features to be written, in our case CDS
--q descriptions to be added to the header, gene and gene product
+`-i` gives your .gbk file \
+`--out` your output file \
+`-s` sequence type nt - nucleotide \
+`-f` features to be written, in our case CDS \
+`-q` descriptions to be added to the header, gene and gene product
 
 In your case, we have generated the files for you already, look for the *feature_dna* files in the folder
-bioinf/transfer/Marmics_SPMG2018/assembly-and-binning/annotations/
+bioinf/transfer/Marmics_SPMG2019/annotation/
 
 ## Fix your fasta headers
-The RAST annotations have an annoying structure, you can fix the headers with a simple substitution using sed
+The RAST annotations have an annoying structure, you can fix the headers with a simple substitution using `sed`
 
     sed 's/fig/XYZ/' YOUR_GENOME_CDS.fasta > YOUR_GENOME_CDS_fixed.fasta
 

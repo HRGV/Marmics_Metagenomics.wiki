@@ -121,6 +121,12 @@ To get an idea what those curious genes are doing you could now search for relat
 # Annotation with Prokka
 A powerful software to generate annoations is Prokka - <https://github.com/tseemann/prokka>
 
-To be able to annotate with Prokka, we need to fix the headers of your files to be free of symbols and short. You can use e.g. sed to fix them prior to annotation
+To be able to annotate with Prokka, we need to fix the headers of your files to be free of symbols and short. Look at your headers e.g. with the 'head' command. You can use e.g. sed to fix them prior to annotation
 
      sed 's/\+.*//' TS_Lvic_1094_B.fasta > TS_Lvic_1094_B.fixed.fasta 
+
+We are using a regular expression to have sed remove the + after the node and every thing that follows. For a guide in sed and regular expressions e.g. see <https://www.tutorialspoint.com/unix/unix-regular-expressions.htm>
+
+please copy your fixed file that is ready for Prokka to the [...]/annotations/ folder
+
+Please make sure that the name of the bin indicates 1) Thisoymbion 2)the species of host 3) the library it came from and 4)the type of binning! E.g. TS_Lvic_1094B_bandage.fasta

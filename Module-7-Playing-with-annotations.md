@@ -123,4 +123,4 @@ A powerful software to generate annoations is Prokka - <https://github.com/tseem
 
 To be able to annotate with Prokka, we need to fix the headers of your files to be free of symbols and short. You can use e.g. sed to fix them prior to annotation
 
-     sed 's/\+.*//' TS_Lvic_1094_B.fasta > TS_Lvic_1094_B.fasta.f1.fasta 
+     sed 's/\+.*//' TS_Lvic_1094_B.fasta > TS_Lvic_1094_B.fixed.fasta 

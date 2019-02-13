@@ -39,7 +39,7 @@ The RAST annotations have an annoying structure, you can fix the headers with a 
 Replace the XYZ with a shortcut for your symbiont - e.g. LVs for Leptonemella vicina symbiont
 
 # If you have annotated with prokka
-use the .ffn file in the annotation folder
+use the `.ffn` file in the annotation folder
 
 # Call expression with kallisto
 [Kallisto](https://pachterlab.github.io/kallisto/) will quantify the transcription for the genes in the database using the total-RNA-Seq reads we generated. Kallisto is superfast, anything you do from now on can be run on a 5-year old Laptop...
@@ -49,10 +49,10 @@ To be able to use the gene database with kallisto, you need to index it. That on
 
     kallisto index -i YOUR_GENOME_CDS YOUR_GENOME_CDS_fixed.fasta
 
--i indicates the name of the index to be generated from the .fasta file
+`-i` indicates the name of the index to be generated from the .fasta file
 
 ## get your reads
-The RNA-Seq reads are in bioinf/transfer/Marmics_SPMG2018/transcriptomic_reads/Leptonemella/. Please link the libraries you want to analyze into your folder using `ln -s`. As always you can simplify your link names...
+The RNA-Seq reads are in `bioinf/transfer/Marmics_SPMG2019/transcriptomic_reads/Leptonemella/`. Please link the libraries you want to analyze into your folder using `ln -s`. As always you can simplify your link names...
 
     ln -s /bioinf/transfer/Marmics_SPMG2018/transcriptomic_reads/Leptonemella/3421_B_run472_TCCAGTCG_S54_L005_R1_001.fastq.gz LA_3421_B_rna.fq.gz
 
@@ -60,11 +60,11 @@ The RNA-Seq reads are in bioinf/transfer/Marmics_SPMG2018/transcriptomic_reads/L
 
     kallisto quant -i YOUR_GENOME_CDS -o RNA-Seq-lib_on_YOUR_GENOME_CDS -b 100 --single LA_3421_B_rna.fq.gz -l 300 -s 20 -t 6
 
--l gives fragment length of the library - you can get this from your sequencing center, in our case about 300
--s standard deviation of fragment length - in our case about 50
--t threads to be used, 6 is more than enough
+`-l` gives fragment length of the library - you can get this from your sequencing center, in our case about 300 \
+`-s` standard deviation of fragment length - in our case about 50 \
+`-t` threads to be used, 6 is more than enough \
 
-In your output folder, you will find a file called abundances.tsv that are your expression profiles. Sadly the file misses the annotations, that would make the file hard to interpret
+In your output folder, you will find a file called `abundances.tsv` that are your expression profiles. Sadly the file misses the annotations, that would make the file hard to interpret
 
 ## Add annotations to expression files with a little command line magic
 
@@ -88,7 +88,7 @@ We now pasted everything but the first line of the abundance file with the descr
 
 ## Sort the expression profiles from high to low expression
 
-Hmm, but that last list was awful, it is sorted by the genes and not the transcription! To change this you can finally use &&!
+Hmm, but that last list was awful, it is sorted by the genes and not the transcription! To change this you can finally use `&&`!
 
     (head -n 1 RNA-Seq-lib_on_YOUR_GENOME_CDS_expression.tsv && tail -n +2 RNA-Seq-lib_on_YOUR_GENOME_CDS_expression.tsv | sort -k5 -rV) > RNA-Seq-lib_on_YOUR_GENOME_CDS_expression_sorted.tsv
 

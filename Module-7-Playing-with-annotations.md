@@ -117,3 +117,10 @@ to do this for all genomes, we can do
      for n in *.ID; do faSomeRecords ${n%_longest.gff.ID}.faa $n.list ${n%_longest.gff.ID}.longest_gene.faa; done
 
 To get an idea what those curious genes are doing you could now search for related sequences in databases e.g using BLAST - https://blast.ncbi.nlm.nih.gov/. Use the protein BLAST module and upload the file with the 10 high GC genes and BLAST them against SWISSPROT or nr.
+
+# Annotation with Prokka
+A powerful software to generate annoations is Prokka - <https://github.com/tseemann/prokka>
+
+To be able to annotate with Prokka, we need to fix the headers of your files to be free of symbols and short. You can use e.g. sed to fix them prior to annotation
+
+     sed 's/\+.*//' TS_Lvic_1094_B.fasta > TS_Lvic_1094_B.fasta.f1.fasta 

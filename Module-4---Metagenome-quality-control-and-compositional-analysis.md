@@ -28,7 +28,7 @@ A final command set to run Kaiju on 100k test reads would be
 
 To analyze the taxonomic classification on a genus level, reporting all genera that are more than 0.1% abundant you need to run
 
-kaiju2table -t /scratch/databases/KaijuDB/nodes.dmp -n /scratch/databases/KaijuDB/names.dmp -r genus -o 2425_A.100k.kaiju.genus-0.1.out.tsv 2425_A.100k.kaiju.out.txt
+    kaiju2table -n /scratch/databases/KaijuDB/names.dmp -t /scratch/databases/KaijuDB/nodes.dmp -r genus -m .1 -o 2425_A.100k.kaiju.genus-0.1.out.tsv 2425_A.100k.kaiju.out.txt
 
 `-n` sets the taxonomic names database  \
 `-t` sets the taxonomy tree database  \

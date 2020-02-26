@@ -58,10 +58,10 @@ The RNA-Seq reads are in `bioinf/transfer/Marmics_SPMG2019/metatranscriptomic_re
 
 ## Call kallisto with the reference and the reads
 
-    kallisto quant -i YOUR_INDEX_FILE -o RNA-Seq-lib_on_YOUR_GENOME_CDS -b 100 --single LA_3421_B_rna.fq.gz -l 300 -s 20 -t 6
+    kallisto quant -i YOUR_INDEX_FILE -o RNA-Seq-lib_on_YOUR_INDEX_FILE -b 100 read1.fq.gz read2.fq.gz -t 6
 
-`-l` gives fragment length of the library - you can get this from your sequencing center, in our case about 300 \
-`-s` standard deviation of fragment length - in our case about 50 \
+only necessary for single reads `-l` gives fragment length of the library - you can get this from your sequencing center, in our case about 300 \
+only necessary for single reads `-s` standard deviation of fragment length - in our case about 50 \
 `-t` threads to be used, 6 is more than enough \
 
 In your output folder, you will find a file called `abundances.tsv` that are your expression profiles. Sadly the file misses the annotations, that would make the file hard to interpret

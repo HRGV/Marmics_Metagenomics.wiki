@@ -1,6 +1,6 @@
 # Set up your environment
 
-edit your `~/.bashrc`
+edit your ~/.bashrc
 
 `nano ~/.bashrc`
 
@@ -47,7 +47,7 @@ use the `.ffn` file in the annotation folder
 ## Index for kallisto
 To be able to use the gene database with kallisto, you need to index it. That only needs to be done once
 
-    kallisto index -i YOUR_GENOME_CDS YOUR_GENOME_CDS_fixed.fasta
+    kallisto index -i YOUR_INDEX_FILE YOUR_GENOME_CDS.ffn
 
 `-i` indicates the name of the index to be generated from the .fasta file
 
@@ -58,7 +58,7 @@ The RNA-Seq reads are in `bioinf/transfer/Marmics_SPMG2019/metatranscriptomic_re
 
 ## Call kallisto with the reference and the reads
 
-    kallisto quant -i YOUR_GENOME_CDS -o RNA-Seq-lib_on_YOUR_GENOME_CDS -b 100 --single LA_3421_B_rna.fq.gz -l 300 -s 20 -t 6
+    kallisto quant -i YOUR_INDEX_FILE -o RNA-Seq-lib_on_YOUR_GENOME_CDS -b 100 --single LA_3421_B_rna.fq.gz -l 300 -s 20 -t 6
 
 `-l` gives fragment length of the library - you can get this from your sequencing center, in our case about 300 \
 `-s` standard deviation of fragment length - in our case about 50 \
@@ -70,7 +70,7 @@ In your output folder, you will find a file called `abundances.tsv` that are you
 
 First lets collect the headers from our fasta files that contain the annotations
 
-    grep '>' YOUR_GENOME_CDS_fixed.fasta | sed 's/>//g' >  YOUR_GENOME_CDS_fixed.headers.txt 
+    grep '>' YOUR_GENOME_CDS.ffn | sed 's/>//g' >  YOUR_GENOME_CDS_fixed.headers.txt 
 
 The headers and the abundances files are sorted the same way, this allows us to merge the two files. But wait, there is a header line in the abundances file, that needs to be kept and amended!
 

@@ -19,6 +19,12 @@ We have quite a few paths that you want to add to conveniently run software tool
 
 adds this information to your `.bashrc`
 
+To be able to use conda, please add the following using nano: export PATH=/software/ANACONDA/anaconda3/bin:$PATH
+
+     nano ~/.bashrc
+
+then save with CTRL+X and run 
+
      source ~/.bashrc
 
 loads the new `.bashrc`

@@ -7,6 +7,10 @@ You find the illumina read files in `/bioinf/transfer/Marmics_SPMG2021/MGs_2020/
 ## To be able to use all the tools we need, please activate the conda environment with all the preinstalled software packages
 We have installed the key tools, e.g. bbtools, spades, etc. to prevent user based installation hickups.
 
+NOTE: if no conda environment is indicated with (xxxxx) before the prompt, then you need to install conda first. Please add the path to the anaconda installation to your .bashrc by adding the line `export PATH=/software/ANACONDA/anaconda3/bin:$PATH`. Then resart the terminal and execute `conda init bash`. If this is successful, please restart the terminal again as indicated. Now you should see a base environment (xxxx) before your prompt. If not, get help from the instructors.
+
+Now you can move into the environment with all the installed tools:
+
     conda activate /bioinf/transfer/Marmics_SPMG2021/SPMG_software_env/conda_test
 
 To make the environment signature in the prompt more readable, you can use 

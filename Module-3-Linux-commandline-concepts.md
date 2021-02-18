@@ -1,4 +1,6 @@
 # The Linux commandline is superpowerful
+__REMEMBER__ CAPITAL letters indicate names, variables etc. that you can set. Consider clarity over brevity!
+
 ## sync folders across servers
 We want the databases directory available on all servers, so we need to sync them using
 

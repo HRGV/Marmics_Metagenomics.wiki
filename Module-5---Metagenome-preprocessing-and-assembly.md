@@ -1,5 +1,5 @@
 # Lets assemble!
-
+__REMEMBER__ CAPITAL letters indicate names, variables etc. that you can set. Consider clarity over brevity!
 __REMEMBER__ The read files are the big files that start with MMMSYLT20-XX and end in fastq.gz
 
 You find the illumina read files in `/bioinf/transfer/Marmics_SPMG2021/MGs_2020/`. The PacBio hifi read file is in `/bioinf/transfer/Marmics_SPMG2021/MGs_PacBio/`

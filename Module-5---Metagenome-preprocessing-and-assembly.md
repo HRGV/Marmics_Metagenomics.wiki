@@ -128,7 +128,7 @@ Then you can remove all reads with k-mer counts below a defined cutoff that you 
     bbnorm.sh -Xmx64g in=./${lib}_all_fr_ktrimlr_q2.fq.gz lowbindepth=10 highbindepth=25 outhigh=${lib}_all_fr_ktrimlr_q2_k31higher25.fq.gz passes=1 threads=24 overwrite=t
 
 ## Assembly of the PacBio reads using flye
-The PacBio reads we have are high fidelity reads generated via circular consensus sequensing (CCS). The CCS reads already are preprocessed and flye can directly use them as input. For the use of flye, please read the documentation at <http://jgi.doe.gov/data-and-tools/bbtools/bb-tools-user-guide/bbduk-guide/>.
+The PacBio reads we have are high fidelity reads generated via circular consensus sequensing (CCS). The CCS reads already are preprocessed and flye can directly use them as input. For the use of flye, please read the documentation at <https://github.com/fenderglass/Flye/blob/flye/docs/USAGE.md>.
 
 **DO NOT FORGET - We must only use a subset of the reads for the test runs. For the PacBioreads, we can simply do this by subsampling e.g. the first 1000 reads using a `zcat, head, and pigz` pipe for on-the-fly decompression, subsampling and compression**
 

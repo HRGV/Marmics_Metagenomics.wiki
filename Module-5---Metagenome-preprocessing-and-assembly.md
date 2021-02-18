@@ -9,6 +9,10 @@ We have installed the key tools, e.g. bbtools, spades, etc. to prevent user base
 
     conda activate /bioinf/transfer/Marmics_SPMG2021/SPMG_software_env/conda_test
 
+To make the environment signature in the prompt more readable, you can use 
+
+    conda  config --set env_prompt '({name})'
+
 ## Create a script file
 The aim of this exercise is to write script that contains your read cleanup and assembly pipepline. To start, we need to create a script file, e.g. with
 

@@ -1,14 +1,13 @@
 # Lets assemble!
 
-__REMEMBER__ The read files are the big files that start with your libraries name and end in fastq.gz
+__REMEMBER__ The read files are the big files that start with MMMSYLT20-XX and end in fastq.gz
 
-You find the files in `/bioinf/transfer/Marmics_SPMG2021/MGs/.
+You find the illumina read files in `/bioinf/transfer/Marmics_SPMG2021/MGs_2020/`. The PacBio hifi read file is in `/bioinf/transfer/Marmics_SPMG2021/MGs_PacBio/`
 
 ## To be able to use all the tools we need, please activate the conda environment with all the preinstalled software packages
 We have installed the key tools, e.g. bbtools, spades, etc. to prevent user based installation hickups.
 
 conda activate /bioinf/transfer/Marmics_SPMG2021/SPMG_software_env/conda_test
-
 
 ## Create a script file
 The aim of this exercise is to write script that contains your read cleanup and assembly pipepline. To start, we need to create a script file, e.g. with

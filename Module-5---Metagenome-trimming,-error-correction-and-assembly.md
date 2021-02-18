@@ -2,7 +2,13 @@
 
 __REMEMBER__ The read files are the big files that start with your libraries name and end in fastq.gz
 
-You find the files in `/bioinf/transfer/Marmics_SPMG2019/metagenomic_reads`.
+You find the files in `/bioinf/transfer/Marmics_SPMG2021/MGs/.
+
+## To be able to use all the tools we need, please activate the conda environment with all the preinstalled software packages
+We have installed the key tools, e.g. bbtools, spades, etc. to prevent user based installation hickups.
+
+conda activate /bioinf/transfer/Marmics_SPMG2021/SPMG_software_env/conda_test
+
 
 ## Create a script file
 The aim of this exercise is to write script that contains your read cleanup and assembly pipepline. To start, we need to create a script file, e.g. with
@@ -58,7 +64,7 @@ You trim adapters from the left then from the right, in two separate runs, using
 
 To be able to trim, we need a reference file for the adapters - the `adapters.fa` file. You can find the file in your Marmics lecture folder. For convenience, you can create a softlink in your local folder that points to that file.
 
-    ln -s /bioinf/transfer/Marmics_SPMG2019/lecture_5_assembly/phix-and-truseq.fa . 
+    ln -s /bioinf/transfer/Marmics_SPMG2021/lecture_5_assembly/phix-and-truseq.fa . 
 
 **We only use a subset of the reads for the test runs. We do this by using the reads switch with the `$readlimit`**
 

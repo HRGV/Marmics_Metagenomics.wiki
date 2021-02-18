@@ -10,7 +10,10 @@ We want the databases directory available on all servers, so we need to sync the
 ## create soft links to files
 A softlink is very helpful to avoid having the same data copied all over the file system. You can e.g. link all read files in the raw_files into the current directory with 
 
-     ln -s ../metagenomic_reads_2019/*.gz .
+     ln -s ../SOURCEFOLDER/*.gz .
+
+ln -s creates a softlink
+../SOURCEFOLDER/*.gz
 
 ## append additions to your $PATH variable to your commandline configuration
 Your command prompt and environment is largely defined in a file `~/.bashrc` 

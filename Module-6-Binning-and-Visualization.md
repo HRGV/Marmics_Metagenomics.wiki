@@ -201,7 +201,7 @@ You can quickly search for rRNAs in your genomes with [barrnap](https://github.c
 
 [ESOM](https://github.com/tetramerFreqs/Binning)
 
-# Alternative setup of the environment in case conda fails
+# Setup of the environment in case Bandage installed conda fails
 change samtools PATH and load the qt library
 
 `nano ~/.bashrc` 
@@ -210,14 +210,16 @@ and add the following lines:
 
 `export LD_LIBRARY_PATH=/bioinf/software/qt/5.9/gcc_64/lib:$LD_LIBRARY_PATH`
 
-`export PATH=/bioinf/transfer/Marmics_SPMG2019/software/metabat:$PATH`
-
 Write out the file (Ctrl+X) and then do
 
 `source ~/.bashrc` 
 
 to be able to use the new software paths.
 
-Test with the software to make sure it runs:
+Test other software to make sure it runs:
 
 `metabat2` 
+
+if you have problems with metabat2, please add the following line to your .bashrc
+
+`export PATH=/bioinf/transfer/Marmics_SPMG2019/software/metabat:$PATH`

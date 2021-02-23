@@ -1,25 +1,3 @@
-# Setup you environment
-change samtools PATH and load the qt library
-
-`nano ~/.bashrc` 
-
-and add the following lines:
-
-`export LD_LIBRARY_PATH=/bioinf/software/qt/5.9/gcc_64/lib:$LD_LIBRARY_PATH`
-
-`export PATH=/bioinf/transfer/Marmics_SPMG2019/software/metabat:$PATH`
-
-Write out the file (Ctrl+X) and then do
-
-`source ~/.bashrc` 
-
-to be able to use the new software paths.
-
-Test with the software to make sure it runs:
-
-`metabat2` 
-
-
 # Assembly visualization
 During the assembly session, we have produced a mapping file with all reads aligned to our assembly. We also have created a file that contains our coverage statistics.
 
@@ -224,3 +202,24 @@ You can quickly search for rRNAs in your genomes with [barrnap](https://github.c
 [GroopM](http://ecogenomics.github.io/GroopM/)
 
 [ESOM](https://github.com/tetramerFreqs/Binning)
+
+# Alternative setup of the environment in case conda fails
+change samtools PATH and load the qt library
+
+`nano ~/.bashrc` 
+
+and add the following lines:
+
+`export LD_LIBRARY_PATH=/bioinf/software/qt/5.9/gcc_64/lib:$LD_LIBRARY_PATH`
+
+`export PATH=/bioinf/transfer/Marmics_SPMG2019/software/metabat:$PATH`
+
+Write out the file (Ctrl+X) and then do
+
+`source ~/.bashrc` 
+
+to be able to use the new software paths.
+
+Test with the software to make sure it runs:
+
+`metabat2` 

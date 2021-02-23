@@ -1,32 +1,30 @@
 # Assembly visualization
-During the assembly session, we have produced a mapping file with all reads aligned to our assembly. We also have created a file that contains our coverage statistics.
-
 In this wiki library, `909_A` is used as an example. You need to replace it with your library.
 
 Visualization of your assembly helps you to understand how complex your community is and to get an overview of the basic parameters that might help you to tease apart your genomes of interest
 
-## 1. Coverage-GC plot
-
-To visualize our assembly in a coverage-GC plot, we will use [gbtlite](https://kbseah.github.io/gbtlite/).
-
---> you need the coverage statistics file that you have produced `909_A.covstats.txt`
-
-You can directly load the file generated, but for optimal use, please edit the file and remove the `#` in the top line in front of ID. For this, you can use `sed`: `sed 's/#//' YOUR_COVSTATSFILE_HERE.txt > COVSTATS_fixed.txt`. This will allow gbtlite to show the contig IDs.
-
-## 2. Contig connectivity
+## 1. Contig connectivity
+The assemblers we have used, spades and flye, are both graph based and generate an assembly graph from the data that we can use to understand the connections of assembled contigs. This concept is very powerful and can be used for automated binning, see e.g. [GraphBin](https://github.com/Vini2/GraphBin). To really understand what is going on, it is important to visualize the assembly. This can be best done with a tool called [Bandage](https://rrwick.github.io/Bandage/). Bandage constructs a visual representation of the assembly graph to see which contigs are connected to each other. These connections come from the assembly program and are based on the de Bruijn graph. 
 
 On the linux-desktop, start Bandage from terminal with 
 
 `Bandage`
 
-Visualize assembly in [Bandage](https://rrwick.github.io/Bandage/) to see which contigs are connected to each other. Read pair information is used to connect two contigs to each other.
-Open program Bandage and import file `assembly-graph.fastg`, then click `draw graph`. The input file is automatically produced by the spades assembler.
+For the spades assembly, please open Bandage and import the file called `assembly-graph.fastg`, then click `draw graph`. The input file is automatically produced by the spades assembler.
 
 Example for library `909_A`:
 ![assembly graph library 909_A](https://github.com/rbcan/binning/blob/master/909_A.assemblygraph.png)
 
 Bandage has many more features - one useful tool is to use BLAST to search e.g. for SSU genes in the assembly that were reconstructed with [phyloFlash](https://github.com/HRGV/phyloFlash) - see module 4. Create a BLAST database and load the rRNAs from phyloFlash that you can find in the `LIBNAME.spades_rRNAs.final.fasta` file. You can then e.g. draw only contigs that are connected to certain rRNAs.
 
+## 2. Coverage-GC plot
+During the assembly session, we have produced a mapping file with all reads aligned to our assembly. We also have created a file that contains our coverage statistics.
+
+To visualize our assembly in a coverage-GC plot, we will use [gbtlite](https://kbseah.github.io/gbtlite/).
+
+--> you need the coverage statistics file that you have produced `909_A.covstats.txt`
+
+You can directly load the file generated, but for optimal use, please edit the file and remove the `#` in the top line in front of ID. For this, you can use `sed`: `sed 's/#//' YOUR_COVSTATSFILE_HERE.txt > COVSTATS_fixed.txt`. This will allow gbtlite to show the contig IDs.
 # Binning of an assembly
 
 ## Automated binning with [MetaBat](https://bitbucket.org/berkeleylab/metabat)

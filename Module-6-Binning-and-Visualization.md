@@ -209,6 +209,7 @@ change samtools PATH and load the qt library
 and add the following lines:
 
 `export LD_LIBRARY_PATH=/bioinf/software/qt/5.9/gcc_64/lib:$LD_LIBRARY_PATH`
+`export PATH=/bioinf/transfer/Marmics_SPMG2019/software/:$PATH`
 
 Write out the file (Ctrl+X) and then do
 

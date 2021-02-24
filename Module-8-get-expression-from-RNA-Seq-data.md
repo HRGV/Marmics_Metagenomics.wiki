@@ -1,4 +1,7 @@
 # Set up your environment
+You can simply use the environment kallisto for this module
+
+    conda activate /bioinf/transfer/Marmics_SPMG2021/SPMG_software_env/kallisto
 
 
 # If you have annotated with RAST

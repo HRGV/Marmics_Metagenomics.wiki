@@ -1,16 +1,5 @@
 # Set up your environment
 
-edit your ~/.bashrc
-
-`nano ~/.bashrc`
-
-add the following PATH:
-
-`export PATH=/bioinf/transfer/Marmics_SPMG2019/software/kallisto:$PATH`
-
-To make it work, source the `~/.bashrc`:
-`source ~/.bashrc`
-
 
 # If you have annotated with RAST
 
@@ -93,3 +82,16 @@ Hmm, but that last list was awful, it is sorted by the genes and not the transcr
     (head -n 1 RNA-Seq-lib_on_YOUR_GENOME_CDS_expression.tsv && tail -n +2 RNA-Seq-lib_on_YOUR_GENOME_CDS_expression.tsv | sort -k5 -rV) > RNA-Seq-lib_on_YOUR_GENOME_CDS_expression_sorted.tsv
 
 Have fun analyzing what your bug was doing when you killed it!
+
+#Alternative environment in case conda breaks or does not work for you
+
+edit your ~/.bashrc
+
+`nano ~/.bashrc`
+
+add the following PATH:
+
+`export PATH=/bioinf/transfer/Marmics_SPMG2019/software/kallisto:$PATH`
+
+To make it work, source the `~/.bashrc`:
+`source ~/.bashrc`

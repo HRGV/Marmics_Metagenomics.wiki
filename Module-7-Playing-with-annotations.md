@@ -127,6 +127,16 @@ To be able to annotate with Prokka, we need to fix the headers of your files to 
 
 We are using a regular expression to have sed remove the + after the node and every thing that follows. For a guide in sed and regular expressions e.g. see <https://www.tutorialspoint.com/unix/unix-regular-expressions.htm>
 
-please copy your fixed file that is ready for Prokka to the [...]/annotations/ folder
+You can then activate the prokka environment with
 
-Please make sure that the name of the bin indicates 1) Thiosymbion 2)the species of host 3) the library it came from and 4)the type of binning! E.g. TS_Lvic_1094B_bandage.fasta
+    conda activate /bioinf/transfer/Marmics_SPMG2021/SPMG_software_env/prokka
+
+Prokka is a very flexible annotation pipeline for prokaryote genomes. A simple prokka call would be
+
+    prokka YOURBIN.fasta
+
+Prokka offers the flexibility to annotate with a custom set of proteins. You can try this using one of the annotation databases provided in /bioinf/transfer/Marmics_SPMG2021/lecture_8_annotation_and_RNASeq.
+
+    prokka YOURBIN.fasta --protein /bioinf/transfer/Marmics_SPMG2021/lecture_8_annotation_and_RNASeq/custom.faa
+
+**Have fun**

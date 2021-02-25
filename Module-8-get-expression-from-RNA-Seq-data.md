@@ -98,6 +98,11 @@ Hmm, but that last list was awful, it is sorted by the genes and not the transcr
 
 Have fun analyzing what your bug was doing when you killed it!
 
+The overall collected TPM values are in
+
+`/bioinf/transfer/Marmics_SPMG2021/expression_all_libraries/4466_AtoF-on_TS_La_expression_final.csv`
+
+
 #Alternative environment in case conda breaks or does not work for you
 
 edit your ~/.bashrc
@@ -109,4 +114,7 @@ add the following PATH:
 `export PATH=/bioinf/transfer/Marmics_SPMG2019/software/kallisto:$PATH`
 
 To make it work, source the `~/.bashrc`:
+
 `source ~/.bashrc`
+
+

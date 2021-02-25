@@ -3,6 +3,18 @@ You can simply use the environment kallisto for this module
 
     conda activate /bioinf/transfer/Marmics_SPMG2021/SPMG_software_env/kallisto
 
+# match with the right Thiosymbion is important!!
+
+##Metagenomes
+**A,D-F are Leptonemella aphanotecae**
+B Leptonemella vicina
+C Leptonemella sp.
+
+##Metatranscriptomes
+**All samples are Leptonemella aphanotecae 	**
+A – C 	Oxic
+D – F	Anoxic
+
 
 # If you have annotated with RAST
 

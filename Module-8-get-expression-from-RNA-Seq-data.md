@@ -96,7 +96,7 @@ Hmm, but that last list was awful, it is sorted by the genes and not the transcr
 
     (head -n 1 RNA-Seq-lib_on_YOUR_GENOME_CDS_expression.tsv && tail -n +2 RNA-Seq-lib_on_YOUR_GENOME_CDS_expression.tsv | sort -k5 -rV) > RNA-Seq-lib_on_YOUR_GENOME_CDS_expression_sorted.tsv
 
-#Have fun analyzing what your bug was doing when you killed it!
+# Have fun analyzing what your bug was doing when you killed it!
 
 The overall collected TPM values are in
 
